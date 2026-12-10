@@ -3,10 +3,22 @@ import hashlib
 import json
 import time
 import uuid
+from datetime import datetime, timezone
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Literal
 from .provider import FreeModelClient, ProviderError
 from ..strategy import Simulation, indicator_series
+
+
+def with_time_labels(context):
+    """Supply authoritative dates so models need not convert epoch numbers."""
+    source=dict(context['source'])
+    if source.get('fetched_at') is not None:
+        source['fetched_at_utc']=datetime.fromtimestamp(source['fetched_at'],timezone.utc).isoformat().replace('+00:00','Z')
+    point=context.get('indicator')
+    if point:
+        point={**point,'time_utc':datetime.fromtimestamp(point['time'],timezone.utc).isoformat().replace('+00:00','Z')}
+    return {**context,'source':source,'indicator':point}
 
 
 class CheckedDecision(BaseModel):
@@ -39,6 +51,8 @@ class MarketAI:
                 row=db.execute('SELECT * FROM ai_bots WHERE id=?',(bot_id,)).fetchone()
             if not row: raise KeyError('AI bot not found')
             if row['symbol']!=symbol: raise ValueError('Bot symbol does not match the requested instrument')
+            if dataset_id is not None and dataset_id!=row['dataset_id']:
+                raise ValueError('Bot dataset does not match the requested chart')
             sim=Simulation.restore(json.loads(row['state']))
             if row['dataset_id']:
                 data=self.simulations.dataset(row['dataset_id'])
@@ -70,10 +84,10 @@ class MarketAI:
         points=indicator_series(closed,**parameters)
         if bot_id and sim.points:
             points=[sim.points[-1]]
-        return {'symbol':symbol,'simulation_only':True,'source':source,'parameters':parameters,
+        return with_time_labels({'symbol':symbol,'simulation_only':True,'source':source,'parameters':parameters,
                 'candles':closed[-22:],'indicator':points[-1] if points else None,'account':account,'recent_fills':fills,
                 'account_source':('selected AI bot' if bot_id else 'latest separate paper account, or initial cash if absent'),
-                'rules':'Only confirm the current completed SMA crossover or HOLD. No order sizes, prices, tools or real trades.'}
+                'rules':'Only confirm the current completed SMA crossover or HOLD. No order sizes, prices, tools or real trades. Use supplied UTC labels for dates; never convert epochs yourself.'})
 
     def record(self,kind,context,response,bot_id=None):
         identifier=uuid.uuid4().hex
@@ -107,7 +121,7 @@ class MarketAI:
     def interact(self,context,question,image=None):
         content=[{'type':'text','text':json.dumps({'question':question,'workstation_context':context})}]
         if image: content.append({'type':'image_url','image_url':{'url':image}})
-        completion=self.client.complete([{'role':'system','content':'You explain this fictional market workstation. Ground factual prices, SMA values, decisions and account claims ONLY in the supplied context. Label recorded snapshots and simulated outcomes. Explain uncertainty. Never claim to execute trades or provide real investment advice. If an image is attached, describe visible candles/SMA patterns and distinguish visual inference from supplied exact numbers. Be concise (under 120 words).'},
+        completion=self.client.complete([{'role':'system','content':'You explain this fictional market workstation. Ground factual prices, SMA values, decisions and account claims ONLY in the supplied context. Label recorded snapshots and simulated outcomes. Use supplied time_utc/fetched_at_utc labels for dates or omit dates; never convert epoch numbers yourself. Explain uncertainty. Never claim to execute trades or provide real investment advice. If an image is attached, describe visible candles/SMA patterns and distinguish visual inference from supplied exact numbers. Be concise (under 120 words).'},
                                         {'role':'user','content':content}])
         response={'answer':completion['text'],'model':completion['model'],'usage':completion.get('usage',{}),'image_sha256':hashlib.sha256(image.encode()).hexdigest() if image else None,
                   'image_sent':bool(image),'action_taken':'Explanation only; cannot submit orders'}
@@ -179,8 +193,8 @@ class MarketAI:
         # Models are called only for a completed crossover, at most five times per bot.
         previous_calls=len(self.records(identifier))
         if point and point['signal'] and previous_calls<5:
-            context={'symbol':row['symbol'],'simulation_only':True,'source':source,'parameters':{'short':5,'long':20},
-                     'candles':bars[-22:],'indicator':point,'account':sim.result()['account'],'recent_fills':sim.ledger.fills[-5:]}
+            context=with_time_labels({'symbol':row['symbol'],'simulation_only':True,'source':source,'parameters':{'short':5,'long':20},
+                     'candles':bars[-22:],'indicator':point,'account':sim.result()['account'],'recent_fills':sim.ledger.fills[-5:]})
             decision_result=self.decide(context,identifier)
             action=decision_result['decision']['action']
             if action!='hold' and decision_result['validation']=='accepted':

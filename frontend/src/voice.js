@@ -1,8 +1,8 @@
 // Provider credentials remain on FastAPI. This is real PCM streaming, not browser TTS.
-export async function startVoice({symbol,dataset_id,onState,onText,onError}) {
+export async function startVoice({symbol,dataset_id,bot_id,onState,onText,onError}) {
  const base=import.meta.env?.VITE_API_BASE_URL||globalThis.location.origin
  const url=new URL('/api/ai/audio',base);url.protocol=url.protocol==='https:'?'wss:':'ws:'
- url.search=new URLSearchParams({symbol,...(dataset_id?{dataset_id}:{})})
+ url.search=new URLSearchParams({symbol,...(dataset_id?{dataset_id}:{}),...(bot_id?{bot_id}:{})})
  const socket=new WebSocket(url)
  let inputContext,stream,processor,nextPlay=0,closed=false,failed=false
  const outputContext=new AudioContext({sampleRate:24000});try{await outputContext.resume()}catch(error){socket.close();await outputContext.close();throw error}

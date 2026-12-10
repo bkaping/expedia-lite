@@ -5,7 +5,7 @@ import {startVoice} from './voice.js'
 function environment(){
  const sockets=[],contexts=[]
  globalThis.location={origin:'http://localhost:5173'}
- globalThis.WebSocket=class {constructor(){this.readyState=1;sockets.push(this)}send(){}close(){this.readyState=3}}
+ globalThis.WebSocket=class {constructor(url){this.url=url;this.readyState=1;sockets.push(this)}send(){}close(){this.readyState=3}}
  globalThis.AudioContext=class {constructor(){contexts.push(this)}async resume(){}async close(){this.closed=true}}
  return {sockets,contexts}
 }
@@ -23,4 +23,12 @@ test('late microphone permission after disconnect stops all granted tracks',asyn
  const voice=await startVoice({symbol:'AAPL',onState:()=>{},onText:()=>{},onError:()=>{}})
  const pending=voice.microphone(true);voice.stop();grant({getTracks:()=>[{stop(){stops++}}]})
  await assert.rejects(pending,/session ended/);assert.equal(stops,1)
+})
+test('voice connects with the selected AI bot and dataset scope',async()=>{
+ const {sockets}=environment()
+ const voice=await startVoice({symbol:'AAPL',dataset_id:'recorded-dataset',bot_id:'selected-bot',onState:()=>{},onText:()=>{},onError:()=>{}})
+ assert.equal(sockets[0].url.protocol,'ws:')
+ assert.equal(sockets[0].url.searchParams.get('dataset_id'),'recorded-dataset')
+ assert.equal(sockets[0].url.searchParams.get('bot_id'),'selected-bot')
+ voice.stop()
 })

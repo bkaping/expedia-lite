@@ -27,6 +27,14 @@ class MarketTests(unittest.TestCase):
     def bars(self):
         return [e['candle'] for e in self.store.snapshot('AAPL')]
 
+    def test_anthropic_symbol_uses_the_same_observation_pipeline(self):
+        # Explicit synthetic fixture verifies plumbing, not a live ANT quote.
+        value=self.store.ingest({'id':'ANT','time':self.t*1000,'price':120,'day_volume':1000},self.t+1)
+        self.assertEqual(value['disposition'],'new')
+        self.assertEqual(self.store.snapshot('ANT')[0]['candle']['close'],120)
+        self.assertEqual(self.store.stats('ANT')['identities'],1)
+        self.assertEqual(self.store.snapshot('AAPL'),[])
+
     def test_duplicate_receipts_do_not_change_volume_or_candles(self):
         self.tick()
         result=self.tick(received=self.t+2)

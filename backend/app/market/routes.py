@@ -18,7 +18,7 @@ router = APIRouter(prefix="/api/market")
 
 def check_symbol(symbol):
     if symbol not in SYMBOLS:
-        raise HTTPException(422,"Choose AAPL, MSFT, or BTC-USD")
+        raise HTTPException(422,"Choose "+", ".join(SYMBOLS))
 
 
 @router.get("/candles")

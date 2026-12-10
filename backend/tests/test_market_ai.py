@@ -8,7 +8,7 @@ from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from app.market.store import MarketStore
 from app.market.simulation import SimulationStore
-from app.market.ai.service import MarketAI
+from app.market.ai.service import MarketAI, with_time_labels
 from app.market.ai.provider import FreeModelClient,ProviderError
 from app.market.ai.audio import audio_input,audio_output,setup_message
 
@@ -40,6 +40,25 @@ class AITests(unittest.TestCase):
         self.assertEqual(value['validation'],'accepted');self.assertEqual(value['decision']['action'],'buy')
         self.assertEqual(self.ai.records()[0]['context'],self.context)
         self.assertEqual(value['action_taken'],'hold; no order submitted')
+
+    def test_model_context_supplies_exact_utc_labels_without_mutating_input(self):
+        original={'source':{'fetched_at':1795099465},'indicator':{'time':1795033800}}
+        value=with_time_labels(original)
+        self.assertEqual(value['indicator']['time_utc'],'2026-11-18T20:30:00Z')
+        self.assertEqual(value['source']['fetched_at_utc'],'2026-11-19T14:44:25Z')
+        self.assertNotIn('time_utc',original['indicator'])
+        self.assertNotIn('fetched_at_utc',original['source'])
+
+    def test_selected_bot_context_keeps_its_account_and_rejects_other_chart(self):
+        bot=self.ai.create_bot('AAPL',self.data['id'])
+        for _ in self.data['bars']: self.ai.advance(bot['id'])
+        current=self.ai.bot(bot['id'])
+        context=self.ai.context('AAPL',self.data['id'],bot['id'])
+        self.assertEqual(context['account'],current['result']['account'])
+        self.assertEqual(context['recent_fills'],current['result']['fills'][-5:])
+        self.assertEqual(context['account_source'],'selected AI bot')
+        with self.assertRaises(ValueError): self.ai.context('MSFT',self.data['id'],bot['id'])
+        with self.assertRaises(ValueError): self.ai.context('AAPL','another-dataset',bot['id'])
 
     def test_invalid_json_action_extras_wrong_time_and_conflicting_signal_hold(self):
         for raw in ['not json','{"action":"buy"}',json.dumps({'action':'buy','reason':'a valid explanation','evidence_time':123,'quantity':999}),json.dumps({'action':'sell','reason':'wrong direction signal','evidence_time':123}),json.dumps({'action':'buy','reason':'wrong candle identifier','evidence_time':999}),json.dumps({'action':'buy','reason':'no integer evidence time','evidence_time':'123'})]:
@@ -120,11 +139,38 @@ class AITests(unittest.TestCase):
         output=audio_output({'serverContent':{'outputTranscription':{'text':'Fictional account'},'turnComplete':True,'modelTurn':{'parts':[{'inlineData':{'mimeType':'audio/pcm;rate=24000','data':'AAAA'}}]}}})
         self.assertEqual([x['type'] for x in output],['audio','transcript','turn_complete'])
         self.assertNotIn('tools',setup_message(self.context,'gemini-3.8-live')['setup'])
+        self.assertEqual(setup_message(self.context,'gemini-3.8-live')['setup']['generationConfig']['maxOutputTokens'],1024)
 
 if __name__=='__main__':unittest.main()
 
 
 class AudioSessionTests(unittest.IsolatedAsyncioTestCase):
+    async def test_audio_setup_uses_selected_bot_account(self):
+        import asyncio
+        from app.market.ai import audio as module
+        snapshot={'symbol':'AAPL','account':{'equity':9760.41},'account_source':'selected AI bot'}
+        class Socket:
+            headers={}
+            def __init__(self):self.messages=[]
+            async def accept(self):pass
+            async def send_json(self,value):self.messages.append(value)
+            async def receive_text(self):return '{"type":"stop"}'
+            async def close(self,code=1000):pass
+        class Provider:
+            def __init__(self):self.messages=[]
+            async def __aenter__(self):return self
+            async def __aexit__(self,*args):pass
+            async def send(self,value):self.messages.append(json.loads(value))
+            async def recv(self):return '{"setupComplete":{}}'
+            def __aiter__(self):return self
+            async def __anext__(self):await asyncio.Future()
+        ws=Socket();provider=Provider()
+        with patch.dict('os.environ',{'GEMINI_API_KEY':'fake-test-key','GEMINI_LIVE_MODEL':'gemini-3.8-live'}),patch.object(module.ai,'context',return_value=snapshot) as context,patch.object(module,'connect',return_value=provider):
+            await module.audio(ws,'AAPL','recorded-dataset','selected-bot')
+        context.assert_called_once_with('AAPL','recorded-dataset','selected-bot')
+        self.assertEqual(ws.messages[0]['context'],snapshot)
+        self.assertIn('9760.41',provider.messages[0]['setup']['systemInstruction']['parts'][0]['text'])
+
     async def test_missing_key_returns_explicit_failure_without_provider_call(self):
         from app.market.ai import audio as module
         class Socket:

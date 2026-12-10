@@ -9,7 +9,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 SOURCE = "Yahoo Finance WebSocket"
-SYMBOLS = ("AAPL", "MSFT", "BTC-USD")
+SYMBOLS = ("AAPL", "MSFT", "ANT", "BTC-USD")
 
 
 class MarketStore:

@@ -68,3 +68,7 @@ Final checks also exposed SQLite handles that the Python connection transaction 
 Detailed process, limitations and reproducible commands: [Part4.3 verification](assignment4-part3-verification.md). No credentials or personal recordings are included.
 
 Final publication: implementation `a817832ffd0889b833e2bb8348fef73dbbf884b1`; [CI run48475695867](https://github.com/bkaping/expedia-lite/actions/runs/48475695867) passed, including Chrome. Clean Git archive passed62 backend/four frontend tests and fresh locked frontend build. Video48.0s/one audio track, extracted frames verified; public pinned video/README/audio JSON returned HTTP200.
+
+## December10 pre-demo recheck and ANT extension
+
+66 backend/five frontend tests and production build passed. Real integration rerun passed baseline/pandas/accounting/reopen, five-call AI bot, decision/chat/chart vision, genuine ANT history/stream/SQLite/failure/replay, and two complete Gemini speech turns with matching selected AI account. The isolated AI rerun differs from the preserved classroom run: two fills/$9,918.17 versus four/$9,760.41. New records are under `assignment4-part3-evidence/recheck-20261210`; old evidence stays unchanged. Fixed selected-account audio scope, audio clipping, explicit UTC labels and stale instrument-switch replies. Models still made incorrect dates in the first recheck; this limitation is documented. Full assignment matrix and reproduction: [pre-demo recheck](assignment4-demo-recheck.md). No new dependency or paid inference. Human microphone/speaker check remains user-observed.

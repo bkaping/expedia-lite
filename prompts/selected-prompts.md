@@ -87,3 +87,5 @@ Evidence: pandas/batch/incremental comparisons, Decimal known-account example, f
 - Chat/vision: use only the provided workstation context; label recorded/simulated values and uncertainty. Vision receives actual chart bytes and separates visual inference from exact indicator values.
 - Audio: explain the fixed workstation snapshot in short spoken answers, no tools/broker/trade execution. Reconnect to refresh context.
 - Revisions from checks: separate full chart vision context from bot prefix; stop-inference compare-and-swap; post-response live receipt eligibility; validate screenshot MIME; reject empty synthesized audio fixture rather than calling timeout a passing observation.
+
+December10: Student asked to test/fix the application against assignment requirements and add Anthropic stock. Revisions supplied selected bot scope to voice, increased bounded speech output allowance, required explicit server-generated UTC labels instead of model timestamp conversion, and guarded late UI replies during symbol changes. Real tests ran in an isolated account/database to preserve the known classroom example.

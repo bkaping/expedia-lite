@@ -5,21 +5,21 @@ import base64
 import json
 import os
 import ssl
-import time
 import contextlib
 import certifi
 from fastapi import WebSocket, WebSocketDisconnect
 from websockets.asyncio.client import connect
 from ...config import load_local_environment
 from .routes import router, ai
+from ..store import SYMBOLS
 
 URL='wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent'
 MODELS={'gemini-3.8-live','gemini-3.1-flash-live-preview','gemini-2.5-flash-native-audio-preview-12-2025'}
 
 
 def setup_message(context,model):
-    return {'setup':{'model':'models/'+model,'generationConfig':{'responseModalities':['AUDIO'],'maxOutputTokens':300},
-        'systemInstruction':{'parts':[{'text':'You explain a fictional market workstation in short spoken answers. All trades are simulated. Never execute trades or imply access to a broker. Use only this fixed session snapshot for factual prices, SMA/account numbers. Say when data is recorded or unavailable. Ask the user to reconnect to refresh context. Context: '+json.dumps(context)}]},
+    return {'setup':{'model':'models/'+model,'generationConfig':{'responseModalities':['AUDIO'],'maxOutputTokens':1024},
+        'systemInstruction':{'parts':[{'text':'You explain a fictional market workstation. Answer in one complete sentence of at most 30 words. All trades are simulated. Never execute trades or imply access to a broker. Use only this fixed session snapshot for factual prices, SMA/account numbers. Say when data is recorded or unavailable, but omit calendar dates unless asked. Use supplied time_utc/fetched_at_utc labels for dates; never convert epoch numbers yourself. Ask the user to reconnect to refresh context when relevant. Context: '+json.dumps(context)}]},
         'inputAudioTranscription':{},'outputAudioTranscription':{}}}
 
 
@@ -55,7 +55,7 @@ def audio_output(payload):
 
 
 @router.websocket('/audio')
-async def audio(ws: WebSocket,symbol: str='AAPL',dataset_id: str | None=None):
+async def audio(ws: WebSocket,symbol: str='AAPL',dataset_id: str | None=None,bot_id: str | None=None):
     # Only a trusted local page may access provider credentials through this relay.
     origin=ws.headers.get('origin','')
     if origin and origin not in {'http://127.0.0.1:5173','http://localhost:5173','http://127.0.0.1:5174','http://localhost:5174'}:
@@ -70,14 +70,14 @@ async def audio(ws: WebSocket,symbol: str='AAPL',dataset_id: str | None=None):
         await ws.send_json({'type':'error','message':'Live audio model is not in the approved free-tier model list'})
         await ws.close(code=1008);return
     try:
-        if symbol not in ('AAPL','MSFT','BTC-USD'): raise ValueError('Unsupported symbol')
-        snapshot=ai.context(symbol,dataset_id)
+        if symbol not in SYMBOLS: raise ValueError('Unsupported symbol')
+        snapshot=ai.context(symbol,dataset_id,bot_id)
         async with connect(URL,additional_headers={'x-goog-api-key':key},ssl=ssl.create_default_context(cafile=certifi.where()),open_timeout=12,max_size=2_000_000) as upstream:
             await upstream.send(json.dumps(setup_message(snapshot,model)))
             first=json.loads(await asyncio.wait_for(upstream.recv(),15))
             if 'setupComplete' not in first: raise ValueError('Audio provider did not confirm setup')
             await ws.send_json({'type':'ready','model':model,'limit_seconds':60,'context':snapshot})
-            started=time.monotonic();sent_bytes=0
+            sent_bytes=0
             async def browser_to_provider():
                 nonlocal sent_bytes
                 while True:

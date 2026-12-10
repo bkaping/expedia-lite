@@ -1,0 +1,3001 @@
+{
+  "checked_at_utc": "2026-12-10T16:42:41Z",
+  "checks": {
+    "health": {
+      "status": "ok"
+    },
+    "baseline": {
+      "account": {
+        "initial_cash": 10000.0,
+        "cash": 0.0002104335014,
+        "quantity": 27.294663,
+        "cost_basis": 9654.214352413077,
+        "market_value": 9615.637061500764,
+        "realized_pnl": -345.7854371534211,
+        "unrealized_pnl": -38.57729091231387,
+        "equity": 9615.637271934265,
+        "total_pnl": -384.362728065735,
+        "fees_paid": 9.0,
+        "return_pct": -3.84362728065735
+      },
+      "fills": 9,
+      "max_drawdown_pct": 5.920415786849465,
+      "max_sma_error": 5.684341886080802e-14,
+      "crossovers_match_pandas": true,
+      "reopen_identical": true,
+      "later_fills": true
+    },
+    "real_ai_bot": {
+      "id": "900d26c0bdf34728b072fc03c2ddd611",
+      "symbol": "AAPL",
+      "dataset_id": "44e37cd3c962fa3baec80b76b5460a86be9dd819960fa5817843ff0878b0fc7c",
+      "active": 0,
+      "cursor": 0,
+      "position": 69,
+      "created_at": 1796920961.265697,
+      "updated_at": 1796920980.0869231,
+      "error": null,
+      "result": {
+        "account": {
+          "initial_cash": 10000.0,
+          "cash": 9918.166987025257,
+          "quantity": 0.0,
+          "cost_basis": 0.0,
+          "market_value": 0.0,
+          "realized_pnl": -81.83301297474368,
+          "unrealized_pnl": 0.0,
+          "equity": 9918.166987025257,
+          "total_pnl": -81.83301297474368,
+          "fees_paid": 2.0,
+          "return_pct": -0.8183301297474368
+        },
+        "orders": [
+          {
+            "id": 1,
+            "side": "buy",
+            "signal_time": 1793122200,
+            "known_at": 1796920970.8965719,
+            "status": "filled",
+            "fill_time": 1793125800,
+            "reason": "Next available bar open",
+            "decision_id": "773a6f15d5094d4eba666f459e56274d"
+          },
+          {
+            "id": 2,
+            "side": "sell",
+            "signal_time": 1793381400,
+            "known_at": 1796920977.961094,
+            "status": "filled",
+            "fill_time": 1793385000,
+            "reason": "Next available bar open",
+            "decision_id": "1508e60c3b39495a9293e41641ae799d"
+          }
+        ],
+        "fills": [
+          {
+            "order_id": 1,
+            "time": 1793125800,
+            "side": "buy",
+            "quantity": 28.921514,
+            "price": 345.72877776,
+            "fee": 1.0,
+            "realized_pnl": 0.0,
+            "cash_after": 0.00031381127136
+          },
+          {
+            "order_id": 2,
+            "time": 1793385000,
+            "side": "sell",
+            "quantity": 28.921514,
+            "price": 342.96844464,
+            "fee": 1.0,
+            "realized_pnl": -81.83301297474368,
+            "cash_after": 9918.166987025257
+          }
+        ],
+        "indicators": [
+          {
+            "time": 1792416600,
+            "fast": null,
+            "slow": null,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792420200,
+            "fast": null,
+            "slow": null,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792423800,
+            "fast": null,
+            "slow": null,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792427400,
+            "fast": null,
+            "slow": null,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792431000,
+            "fast": 343.2620422363281,
+            "slow": null,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792434600,
+            "fast": 342.8280395507812,
+            "slow": null,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792438200,
+            "fast": 342.80303955078125,
+            "slow": null,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792503000,
+            "fast": 342.78101806640626,
+            "slow": null,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792506600,
+            "fast": 342.41001586914064,
+            "slow": null,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792510200,
+            "fast": 341.83299560546874,
+            "slow": null,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792513800,
+            "fast": 341.4549987792969,
+            "slow": null,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792517400,
+            "fast": 340.86199951171875,
+            "slow": null,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792521000,
+            "fast": 340.29600219726564,
+            "slow": null,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792524600,
+            "fast": 340.1680053710937,
+            "slow": null,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792589400,
+            "fast": 340.1070068359375,
+            "slow": null,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792593000,
+            "fast": 340.8120056152344,
+            "slow": null,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792596600,
+            "fast": 341.49900512695314,
+            "slow": null,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792600200,
+            "fast": 342.531005859375,
+            "slow": null,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792603800,
+            "fast": 343.5610046386719,
+            "slow": null,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792607400,
+            "fast": 344.31300659179686,
+            "slow": 342.37876281738284,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792611000,
+            "fast": 344.1910034179688,
+            "slow": 342.32151184082034,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792675800,
+            "fast": 344.1580017089844,
+            "slow": 342.33051147460935,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792679400,
+            "fast": 344.2760009765625,
+            "slow": 342.4710067749023,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792683000,
+            "fast": 344.55100097656253,
+            "slow": 342.67250671386716,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792686600,
+            "fast": 344.9460021972656,
+            "slow": 342.7997528076172,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792690200,
+            "fast": 345.3970031738281,
+            "slow": 342.96375274658203,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792693800,
+            "fast": 346.152001953125,
+            "slow": 343.1677520751953,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792697400,
+            "fast": 346.8140014648437,
+            "slow": 343.47925262451173,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792762200,
+            "fast": 347.025,
+            "slow": 343.82625274658204,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792765800,
+            "fast": 347.4389953613281,
+            "slow": 344.20125274658204,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792769400,
+            "fast": 347.5419982910156,
+            "slow": 344.4855026245117,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792773000,
+            "fast": 347.3780029296875,
+            "slow": 344.7967529296875,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792776600,
+            "fast": 346.9760009765625,
+            "slow": 345.1492523193359,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792780200,
+            "fast": 346.8420043945312,
+            "slow": 345.49475250244143,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1792783800,
+            "fast": 346.7460083007812,
+            "slow": 345.86100311279296,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793021400,
+            "fast": 346.47300415039064,
+            "slow": 345.90075225830077,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793025000,
+            "fast": 346.35700073242185,
+            "slow": 346.01125183105466,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793028600,
+            "fast": 346.0330017089844,
+            "slow": 346.0247512817383,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793032200,
+            "fast": 345.4649963378906,
+            "slow": 345.9707504272461,
+            "signal": "sell",
+            "provisional": false
+          },
+          {
+            "time": 1793035800,
+            "fast": 344.55799560546876,
+            "slow": 345.92225036621096,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793039400,
+            "fast": 344.17799682617186,
+            "slow": 345.8975006103516,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793043000,
+            "fast": 343.8440002441406,
+            "slow": 345.93275146484376,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793107800,
+            "fast": 343.8559997558594,
+            "slow": 345.9197509765625,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793111400,
+            "fast": 344.5660034179687,
+            "slow": 345.97450103759763,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793115000,
+            "fast": 345.17840576171875,
+            "slow": 345.98035125732423,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793118600,
+            "fast": 345.564404296875,
+            "slow": 345.9393508911133,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793122200,
+            "fast": 345.88140258789065,
+            "slow": 345.86510162353517,
+            "signal": "buy",
+            "provisional": false
+          },
+          {
+            "time": 1793125800,
+            "fast": 346.3654052734375,
+            "slow": 345.80760192871094,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793129400,
+            "fast": 346.3114013671875,
+            "slow": 345.79610137939454,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793194200,
+            "fast": 345.9920166015625,
+            "slow": 345.6186065673828,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793197800,
+            "fast": 346.0060180664062,
+            "slow": 345.55535583496095,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793201400,
+            "fast": 345.99501953125,
+            "slow": 345.5193557739258,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793205000,
+            "fast": 345.6540161132812,
+            "slow": 345.47710571289065,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793208600,
+            "fast": 345.1710205078125,
+            "slow": 345.3783554077148,
+            "signal": "sell",
+            "provisional": false
+          },
+          {
+            "time": 1793212200,
+            "fast": 345.0660034179688,
+            "slow": 345.1986053466797,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793215800,
+            "fast": 344.7260009765625,
+            "slow": 345.1186050415039,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793280600,
+            "fast": 345.5942016601563,
+            "slow": 345.3286560058594,
+            "signal": "buy",
+            "provisional": false
+          },
+          {
+            "time": 1793284200,
+            "fast": 346.2842041015625,
+            "slow": 345.53990631103517,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793287800,
+            "fast": 347.2442199707031,
+            "slow": 345.82316131591796,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793291400,
+            "fast": 348.37421875,
+            "slow": 346.1526611328125,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793295000,
+            "fast": 349.5772216796875,
+            "slow": 346.4684112548828,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793298600,
+            "fast": 349.6850219726563,
+            "slow": 346.7889114379883,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793302200,
+            "fast": 349.6900207519531,
+            "slow": 346.99841156005857,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793367000,
+            "fast": 349.06300048828126,
+            "slow": 346.9474105834961,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793370600,
+            "fast": 348.64500122070314,
+            "slow": 347.0193099975586,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793374200,
+            "fast": 348.1700012207031,
+            "slow": 347.1198104858398,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793377800,
+            "fast": 347.40199584960936,
+            "slow": 347.16905975341797,
+            "signal": null,
+            "provisional": false
+          },
+          {
+            "time": 1793381400,
+            "fast": 346.24083251953124,
+            "slow": 346.967268371582,
+            "signal": "sell",
+            "provisional": false
+          },
+          {
+            "time": 1793385000,
+            "fast": 345.6788330078125,
+            "slow": 346.78926849365234,
+            "signal": null,
+            "provisional": false
+          }
+        ],
+        "equity_curve": [
+          {
+            "time": 1792416600,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792420200,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792423800,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792427400,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792431000,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792434600,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792438200,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792503000,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792506600,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792510200,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792513800,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792517400,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792521000,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792524600,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792589400,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792593000,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792596600,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792600200,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792603800,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792607400,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792611000,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792675800,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792679400,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792683000,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792686600,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792690200,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792693800,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792697400,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792762200,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792765800,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792769400,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792773000,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792776600,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792780200,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1792783800,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1793021400,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1793025000,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1793028600,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1793032200,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1793035800,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1793039400,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1793043000,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1793107800,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1793111400,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1793115000,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1793118600,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1793122200,
+            "equity": 10000.0,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1793125800,
+            "equity": 10040.68271754168,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1793129400,
+            "equity": 10038.079004580863,
+            "drawdown_pct": 0.02593163267940666
+          },
+          {
+            "time": 1793194200,
+            "equity": 9967.947334020379,
+            "drawdown_pct": 0.7244067516866011
+          },
+          {
+            "time": 1793197800,
+            "equity": 9994.118621042106,
+            "drawdown_pct": 0.46375428653097756
+          },
+          {
+            "time": 1793201400,
+            "equity": 9992.672898387931,
+            "drawdown_pct": 0.47815293545600235
+          },
+          {
+            "time": 1793205000,
+            "equity": 9991.371041907523,
+            "drawdown_pct": 0.49111875179569653
+          },
+          {
+            "time": 1793208600,
+            "equity": 9968.23418375335,
+            "drawdown_pct": 0.7215498768998916
+          },
+          {
+            "time": 1793212200,
+            "equity": 9952.761067849602,
+            "drawdown_pct": 0.8756540980871114
+          },
+          {
+            "time": 1793215800,
+            "equity": 9944.951694196281,
+            "drawdown_pct": 0.9534314153573561
+          },
+          {
+            "time": 1793280600,
+            "equity": 10118.221289514762,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1793284200,
+            "equity": 10091.15061825335,
+            "drawdown_pct": 0.26754377559882503
+          },
+          {
+            "time": 1793287800,
+            "equity": 10107.059745751212,
+            "drawdown_pct": 0.11031132295076877
+          },
+          {
+            "time": 1793291400,
+            "equity": 10116.16744542669,
+            "drawdown_pct": 0.020298469753771822
+          },
+          {
+            "time": 1793295000,
+            "equity": 10118.915024561271,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1793298600,
+            "equity": 10133.810027926262,
+            "drawdown_pct": 0.0
+          },
+          {
+            "time": 1793302200,
+            "equity": 10091.873479580436,
+            "drawdown_pct": 0.41382804917656074
+          },
+          {
+            "time": 1793367000,
+            "equity": 10016.387869080863,
+            "drawdown_pct": 1.1587167957738707
+          },
+          {
+            "time": 1793370600,
+            "equity": 10055.721587080436,
+            "drawdown_pct": 0.7705733641210328
+          },
+          {
+            "time": 1793374200,
+            "equity": 10050.226428811271,
+            "drawdown_pct": 0.8247993487607822
+          },
+          {
+            "time": 1793377800,
+            "equity": 10022.750637465446,
+            "drawdown_pct": 1.095929271959547
+          },
+          {
+            "time": 1793381400,
+            "equity": 9923.96047204473,
+            "drawdown_pct": 2.0707863607393353
+          },
+          {
+            "time": 1793385000,
+            "equity": 9918.166987025257,
+            "drawdown_pct": 2.127956220875918
+          }
+        ],
+        "max_drawdown_pct": 2.127956220875918,
+        "closed_trades": 1
+      },
+      "records": [
+        {
+          "id": "1508e60c3b39495a9293e41641ae799d",
+          "kind": "decision",
+          "created_at": 1796920979.9278662,
+          "bot_id": "900d26c0bdf34728b072fc03c2ddd611",
+          "symbol": "AAPL",
+          "context": {
+            "symbol": "AAPL",
+            "simulation_only": true,
+            "source": {
+              "mode": "recorded Yahoo replay with LIVE AI calls",
+              "dataset_id": "44e37cd3c962fa3baec80b76b5460a86be9dd819960fa5817843ff0878b0fc7c",
+              "processed_bars": 68,
+              "fetched_at": 1795099465.369311
+            },
+            "parameters": {
+              "short": 5,
+              "long": 20
+            },
+            "candles": [
+              {
+                "time": 1793122200,
+                "open": 345.5,
+                "high": 346.2200012207031,
+                "low": 345.3800048828125,
+                "close": 345.56500244140625,
+                "volume": 2094812,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793125800
+              },
+              {
+                "time": 1793125800,
+                "open": 345.5559997558594,
+                "high": 347.44000244140625,
+                "low": 345.4599914550781,
+                "close": 347.1700134277344,
+                "volume": 4006326,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793129400
+              },
+              {
+                "time": 1793129400,
+                "open": 347.1700134277344,
+                "high": 347.55999755859375,
+                "low": 346.29998779296875,
+                "close": 347.0799865722656,
+                "volume": 3996685,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793133000
+              },
+              {
+                "time": 1793194200,
+                "open": 346.885009765625,
+                "high": 347.17999267578125,
+                "low": 344.6199951171875,
+                "close": 344.65509033203125,
+                "volume": 5253743,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793197800
+              },
+              {
+                "time": 1793197800,
+                "open": 344.69000244140625,
+                "high": 345.6499938964844,
+                "low": 344.57000732421875,
+                "close": 345.55999755859375,
+                "volume": 2725796,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793201400
+              },
+              {
+                "time": 1793201400,
+                "open": 345.54998779296875,
+                "high": 345.7784118652344,
+                "low": 344.81640625,
+                "close": 345.510009765625,
+                "volume": 1705408,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793205000
+              },
+              {
+                "time": 1793205000,
+                "open": 345.5299987792969,
+                "high": 346.32989501953125,
+                "low": 345.3299865722656,
+                "close": 345.4649963378906,
+                "volume": 2114439,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793208600
+              },
+              {
+                "time": 1793208600,
+                "open": 345.45599365234375,
+                "high": 345.79998779296875,
+                "low": 344.1000061035156,
+                "close": 344.6650085449219,
+                "volume": 2637779,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793212200
+              },
+              {
+                "time": 1793212200,
+                "open": 344.67999267578125,
+                "high": 345.2847900390625,
+                "low": 343.8999938964844,
+                "close": 344.1300048828125,
+                "volume": 2758676,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793215800
+              },
+              {
+                "time": 1793215800,
+                "open": 344.1199951171875,
+                "high": 344.8699951171875,
+                "low": 343.5299987792969,
+                "close": 343.8599853515625,
+                "volume": 4219454,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793219400
+              },
+              {
+                "time": 1793280600,
+                "open": 348.0,
+                "high": 351.42999267578125,
+                "low": 347.29998779296875,
+                "close": 349.85101318359375,
+                "volume": 9591725,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793284200
+              },
+              {
+                "time": 1793284200,
+                "open": 349.8299865722656,
+                "high": 350.1600036621094,
+                "low": 348.3599853515625,
+                "close": 348.9150085449219,
+                "volume": 3598781,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793287800
+              },
+              {
+                "time": 1793287800,
+                "open": 348.9150085449219,
+                "high": 349.6099853515625,
+                "low": 348.6600036621094,
+                "close": 349.465087890625,
+                "volume": 2219884,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793291400
+              },
+              {
+                "time": 1793291400,
+                "open": 349.4649963378906,
+                "high": 350.1299133300781,
+                "low": 349.07000732421875,
+                "close": 349.7799987792969,
+                "volume": 2468751,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793295000
+              },
+              {
+                "time": 1793295000,
+                "open": 349.7900085449219,
+                "high": 350.1499938964844,
+                "low": 349.32000732421875,
+                "close": 349.875,
+                "volume": 2519513,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793298600
+              },
+              {
+                "time": 1793298600,
+                "open": 349.8699951171875,
+                "high": 350.6000061035156,
+                "low": 349.7799987792969,
+                "close": 350.3900146484375,
+                "volume": 2827795,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793302200
+              },
+              {
+                "time": 1793302200,
+                "open": 350.3830871582031,
+                "high": 350.44000244140625,
+                "low": 348.29998779296875,
+                "close": 348.94000244140625,
+                "volume": 5011327,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793305800
+              },
+              {
+                "time": 1793367000,
+                "open": 346.68499755859375,
+                "high": 348.76959228515625,
+                "low": 344.1300048828125,
+                "close": 346.3299865722656,
+                "volume": 11349474,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793370600
+              },
+              {
+                "time": 1793370600,
+                "open": 346.30999755859375,
+                "high": 349.19000244140625,
+                "low": 346.19000244140625,
+                "close": 347.69000244140625,
+                "volume": 5147942,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793374200
+              },
+              {
+                "time": 1793374200,
+                "open": 347.69000244140625,
+                "high": 347.8800048828125,
+                "low": 345.6711120605469,
+                "close": 347.5,
+                "volume": 4661066,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793377800
+              },
+              {
+                "time": 1793377800,
+                "open": 347.4949951171875,
+                "high": 347.9700012207031,
+                "low": 346.2449951171875,
+                "close": 346.54998779296875,
+                "volume": 4717714,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793381400
+              },
+              {
+                "time": 1793381400,
+                "open": 346.5400085449219,
+                "high": 346.6899108886719,
+                "low": 342.8999938964844,
+                "close": 343.1341857910156,
+                "volume": 8261613,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793385000
+              }
+            ],
+            "indicator": {
+              "time": 1793381400,
+              "fast": 346.24083251953124,
+              "slow": 346.967268371582,
+              "signal": "sell",
+              "provisional": false
+            },
+            "account": {
+              "initial_cash": 10000.0,
+              "cash": 0.00031381127136,
+              "quantity": 28.921514,
+              "cost_basis": 9999.999686188728,
+              "market_value": 9923.960158233458,
+              "realized_pnl": 0.0,
+              "unrealized_pnl": -76.03952795526989,
+              "equity": 9923.96047204473,
+              "total_pnl": -76.03952795526989,
+              "fees_paid": 1.0,
+              "return_pct": -0.7603952795526989
+            },
+            "recent_fills": [
+              {
+                "order_id": 1,
+                "time": 1793125800,
+                "side": "buy",
+                "quantity": 28.921514,
+                "price": 345.72877776,
+                "fee": 1.0,
+                "realized_pnl": 0.0,
+                "cash_after": 0.00031381127136
+              }
+            ]
+          },
+          "response": {
+            "decision": {
+              "action": "sell",
+              "reason": "The 5-period SMA has crossed below the 20-period SMA at time 1793381400, generating a confirmed sell signal. The account is fully invested in AAPL with an unrealized loss of approximately $76.04, and exiting now realizes the current position value while avoiding further downside from the bearish crossover.",
+              "evidence_time": 1793381400
+            },
+            "validation": "accepted",
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "raw_response": "{\"action\": \"sell\", \"reason\": \"The 5-period SMA has crossed below the 20-period SMA at time 1793381400, generating a confirmed sell signal. The account is fully invested in AAPL with an unrealized loss of approximately $76.04, and exiting now realizes the current position value while avoiding further downside from the bearish crossover.\", \"evidence_time\": 1793381400}",
+            "usage": {
+              "prompt_tokens": 4035,
+              "completion_tokens": 105,
+              "total_tokens": 4140,
+              "cost": 0,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 0,
+                "upstream_inference_prompt_cost": 0,
+                "upstream_inference_completions_cost": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "action_taken": "queued simulated sell; no same-bar fill",
+            "account_after": {
+              "initial_cash": 10000.0,
+              "cash": 0.00031381127136,
+              "quantity": 28.921514,
+              "cost_basis": 9999.999686188728,
+              "market_value": 9923.960158233458,
+              "realized_pnl": 0.0,
+              "unrealized_pnl": -76.03952795526989,
+              "equity": 9923.96047204473,
+              "total_pnl": -76.03952795526989,
+              "fees_paid": 1.0,
+              "return_pct": -0.7603952795526989
+            },
+            "record_id": "1508e60c3b39495a9293e41641ae799d"
+          }
+        },
+        {
+          "id": "c541f6a45f424c5481aaa98b9ad0a281",
+          "kind": "decision",
+          "created_at": 1796920976.2168572,
+          "bot_id": "900d26c0bdf34728b072fc03c2ddd611",
+          "symbol": "AAPL",
+          "context": {
+            "symbol": "AAPL",
+            "simulation_only": true,
+            "source": {
+              "mode": "recorded Yahoo replay with LIVE AI calls",
+              "dataset_id": "44e37cd3c962fa3baec80b76b5460a86be9dd819960fa5817843ff0878b0fc7c",
+              "processed_bars": 57,
+              "fetched_at": 1795099465.369311
+            },
+            "parameters": {
+              "short": 5,
+              "long": 20
+            },
+            "candles": [
+              {
+                "time": 1793021400,
+                "open": 343.8999938964844,
+                "high": 346.2149963378906,
+                "low": 341.0299987792969,
+                "close": 345.4599914550781,
+                "volume": 7504703,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793025000
+              },
+              {
+                "time": 1793025000,
+                "open": 345.39630126953125,
+                "high": 347.0899963378906,
+                "low": 345.1099853515625,
+                "close": 345.6499938964844,
+                "volume": 3515103,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793028600
+              },
+              {
+                "time": 1793028600,
+                "open": 345.5,
+                "high": 345.8500061035156,
+                "low": 343.8500061035156,
+                "close": 344.69000244140625,
+                "volume": 2603290,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793032200
+              },
+              {
+                "time": 1793032200,
+                "open": 344.7049865722656,
+                "high": 344.7049865722656,
+                "low": 342.1600036621094,
+                "close": 343.79998779296875,
+                "volume": 3198323,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793035800
+              },
+              {
+                "time": 1793035800,
+                "open": 343.7900085449219,
+                "high": 343.9700012207031,
+                "low": 342.43011474609375,
+                "close": 343.19000244140625,
+                "volume": 2534061,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793039400
+              },
+              {
+                "time": 1793039400,
+                "open": 343.19000244140625,
+                "high": 344.05999755859375,
+                "low": 342.45001220703125,
+                "close": 343.55999755859375,
+                "volume": 2959716,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793043000
+              },
+              {
+                "time": 1793043000,
+                "open": 343.57501220703125,
+                "high": 344.75,
+                "low": 343.44500732421875,
+                "close": 343.9800109863281,
+                "volume": 3768600,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793046600
+              },
+              {
+                "time": 1793107800,
+                "open": 343.1650085449219,
+                "high": 345.1000061035156,
+                "low": 342.3900146484375,
+                "close": 344.75,
+                "volume": 5578507,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793111400
+              },
+              {
+                "time": 1793111400,
+                "open": 344.75,
+                "high": 347.7799987792969,
+                "low": 344.75,
+                "close": 347.3500061035156,
+                "volume": 5006297,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793115000
+              },
+              {
+                "time": 1793115000,
+                "open": 347.3399963378906,
+                "high": 347.6050109863281,
+                "low": 345.8299865722656,
+                "close": 346.25201416015625,
+                "volume": 2617824,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793118600
+              },
+              {
+                "time": 1793118600,
+                "open": 346.260009765625,
+                "high": 346.8699951171875,
+                "low": 345.2124938964844,
+                "close": 345.489990234375,
+                "volume": 2129795,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793122200
+              },
+              {
+                "time": 1793122200,
+                "open": 345.5,
+                "high": 346.2200012207031,
+                "low": 345.3800048828125,
+                "close": 345.56500244140625,
+                "volume": 2094812,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793125800
+              },
+              {
+                "time": 1793125800,
+                "open": 345.5559997558594,
+                "high": 347.44000244140625,
+                "low": 345.4599914550781,
+                "close": 347.1700134277344,
+                "volume": 4006326,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793129400
+              },
+              {
+                "time": 1793129400,
+                "open": 347.1700134277344,
+                "high": 347.55999755859375,
+                "low": 346.29998779296875,
+                "close": 347.0799865722656,
+                "volume": 3996685,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793133000
+              },
+              {
+                "time": 1793194200,
+                "open": 346.885009765625,
+                "high": 347.17999267578125,
+                "low": 344.6199951171875,
+                "close": 344.65509033203125,
+                "volume": 5253743,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793197800
+              },
+              {
+                "time": 1793197800,
+                "open": 344.69000244140625,
+                "high": 345.6499938964844,
+                "low": 344.57000732421875,
+                "close": 345.55999755859375,
+                "volume": 2725796,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793201400
+              },
+              {
+                "time": 1793201400,
+                "open": 345.54998779296875,
+                "high": 345.7784118652344,
+                "low": 344.81640625,
+                "close": 345.510009765625,
+                "volume": 1705408,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793205000
+              },
+              {
+                "time": 1793205000,
+                "open": 345.5299987792969,
+                "high": 346.32989501953125,
+                "low": 345.3299865722656,
+                "close": 345.4649963378906,
+                "volume": 2114439,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793208600
+              },
+              {
+                "time": 1793208600,
+                "open": 345.45599365234375,
+                "high": 345.79998779296875,
+                "low": 344.1000061035156,
+                "close": 344.6650085449219,
+                "volume": 2637779,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793212200
+              },
+              {
+                "time": 1793212200,
+                "open": 344.67999267578125,
+                "high": 345.2847900390625,
+                "low": 343.8999938964844,
+                "close": 344.1300048828125,
+                "volume": 2758676,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793215800
+              },
+              {
+                "time": 1793215800,
+                "open": 344.1199951171875,
+                "high": 344.8699951171875,
+                "low": 343.5299987792969,
+                "close": 343.8599853515625,
+                "volume": 4219454,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793219400
+              },
+              {
+                "time": 1793280600,
+                "open": 348.0,
+                "high": 351.42999267578125,
+                "low": 347.29998779296875,
+                "close": 349.85101318359375,
+                "volume": 9591725,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793284200
+              }
+            ],
+            "indicator": {
+              "time": 1793280600,
+              "fast": 345.5942016601563,
+              "slow": 345.3286560058594,
+              "signal": "buy",
+              "provisional": false
+            },
+            "account": {
+              "initial_cash": 10000.0,
+              "cash": 0.00031381127136,
+              "quantity": 28.921514,
+              "cost_basis": 9999.999686188728,
+              "market_value": 10118.22097570349,
+              "realized_pnl": 0.0,
+              "unrealized_pnl": 118.22128951476257,
+              "equity": 10118.221289514762,
+              "total_pnl": 118.22128951476257,
+              "fees_paid": 1.0,
+              "return_pct": 1.1822128951476256
+            },
+            "recent_fills": [
+              {
+                "order_id": 1,
+                "time": 1793125800,
+                "side": "buy",
+                "quantity": 28.921514,
+                "price": 345.72877776,
+                "fee": 1.0,
+                "realized_pnl": 0.0,
+                "cash_after": 0.00031381127136
+              }
+            ]
+          },
+          "response": {
+            "decision": {
+              "action": "hold",
+              "reason": "SMA crossover occurred at 1793280600 with fast SMA 345.59 crossing above slow SMA 345.33, but recent price action shows consolidation with close at 349.85 and volume spike, indicating potential overbought conditions after strong buying pressure.",
+              "evidence_time": 1793280600
+            },
+            "validation": "accepted",
+            "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+            "raw_response": "{\n  \"action\": \"hold\",\n  \"reason\": \"SMA crossover occurred at 1793280600 with fast SMA 345.59 crossing above slow SMA 345.33, but recent price action shows consolidation with close at 349.85 and volume spike, indicating potential overbought conditions after strong buying pressure.\",\n  \"evidence_time\": 1793280600\n}",
+            "usage": {
+              "prompt_tokens": 4001,
+              "completion_tokens": 103,
+              "total_tokens": 4104,
+              "cost": 0,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 0,
+                "upstream_inference_prompt_cost": 0,
+                "upstream_inference_completions_cost": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "action_taken": "hold; no order submitted",
+            "account_after": {
+              "initial_cash": 10000.0,
+              "cash": 0.00031381127136,
+              "quantity": 28.921514,
+              "cost_basis": 9999.999686188728,
+              "market_value": 10118.22097570349,
+              "realized_pnl": 0.0,
+              "unrealized_pnl": 118.22128951476257,
+              "equity": 10118.221289514762,
+              "total_pnl": 118.22128951476257,
+              "fees_paid": 1.0,
+              "return_pct": 1.1822128951476256
+            },
+            "record_id": "c541f6a45f424c5481aaa98b9ad0a281"
+          }
+        },
+        {
+          "id": "0673b4843f484cba965f958b961a602f",
+          "kind": "decision",
+          "created_at": 1796920974.436464,
+          "bot_id": "900d26c0bdf34728b072fc03c2ddd611",
+          "symbol": "AAPL",
+          "context": {
+            "symbol": "AAPL",
+            "simulation_only": true,
+            "source": {
+              "mode": "recorded Yahoo replay with LIVE AI calls",
+              "dataset_id": "44e37cd3c962fa3baec80b76b5460a86be9dd819960fa5817843ff0878b0fc7c",
+              "processed_bars": 54,
+              "fetched_at": 1795099465.369311
+            },
+            "parameters": {
+              "short": 5,
+              "long": 20
+            },
+            "candles": [
+              {
+                "time": 1792776600,
+                "open": 346.25,
+                "high": 346.70001220703125,
+                "low": 345.7900085449219,
+                "close": 346.30999755859375,
+                "volume": 2840155,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792780200
+              },
+              {
+                "time": 1792780200,
+                "open": 346.29998779296875,
+                "high": 347.0799865722656,
+                "low": 346.0400085449219,
+                "close": 346.6400146484375,
+                "volume": 1697726,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792783800
+              },
+              {
+                "time": 1792783800,
+                "open": 346.6400146484375,
+                "high": 347.9100036621094,
+                "low": 346.57000732421875,
+                "close": 347.7250061035156,
+                "volume": 11531479,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792787400
+              },
+              {
+                "time": 1793021400,
+                "open": 343.8999938964844,
+                "high": 346.2149963378906,
+                "low": 341.0299987792969,
+                "close": 345.4599914550781,
+                "volume": 7504703,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793025000
+              },
+              {
+                "time": 1793025000,
+                "open": 345.39630126953125,
+                "high": 347.0899963378906,
+                "low": 345.1099853515625,
+                "close": 345.6499938964844,
+                "volume": 3515103,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793028600
+              },
+              {
+                "time": 1793028600,
+                "open": 345.5,
+                "high": 345.8500061035156,
+                "low": 343.8500061035156,
+                "close": 344.69000244140625,
+                "volume": 2603290,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793032200
+              },
+              {
+                "time": 1793032200,
+                "open": 344.7049865722656,
+                "high": 344.7049865722656,
+                "low": 342.1600036621094,
+                "close": 343.79998779296875,
+                "volume": 3198323,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793035800
+              },
+              {
+                "time": 1793035800,
+                "open": 343.7900085449219,
+                "high": 343.9700012207031,
+                "low": 342.43011474609375,
+                "close": 343.19000244140625,
+                "volume": 2534061,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793039400
+              },
+              {
+                "time": 1793039400,
+                "open": 343.19000244140625,
+                "high": 344.05999755859375,
+                "low": 342.45001220703125,
+                "close": 343.55999755859375,
+                "volume": 2959716,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793043000
+              },
+              {
+                "time": 1793043000,
+                "open": 343.57501220703125,
+                "high": 344.75,
+                "low": 343.44500732421875,
+                "close": 343.9800109863281,
+                "volume": 3768600,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793046600
+              },
+              {
+                "time": 1793107800,
+                "open": 343.1650085449219,
+                "high": 345.1000061035156,
+                "low": 342.3900146484375,
+                "close": 344.75,
+                "volume": 5578507,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793111400
+              },
+              {
+                "time": 1793111400,
+                "open": 344.75,
+                "high": 347.7799987792969,
+                "low": 344.75,
+                "close": 347.3500061035156,
+                "volume": 5006297,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793115000
+              },
+              {
+                "time": 1793115000,
+                "open": 347.3399963378906,
+                "high": 347.6050109863281,
+                "low": 345.8299865722656,
+                "close": 346.25201416015625,
+                "volume": 2617824,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793118600
+              },
+              {
+                "time": 1793118600,
+                "open": 346.260009765625,
+                "high": 346.8699951171875,
+                "low": 345.2124938964844,
+                "close": 345.489990234375,
+                "volume": 2129795,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793122200
+              },
+              {
+                "time": 1793122200,
+                "open": 345.5,
+                "high": 346.2200012207031,
+                "low": 345.3800048828125,
+                "close": 345.56500244140625,
+                "volume": 2094812,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793125800
+              },
+              {
+                "time": 1793125800,
+                "open": 345.5559997558594,
+                "high": 347.44000244140625,
+                "low": 345.4599914550781,
+                "close": 347.1700134277344,
+                "volume": 4006326,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793129400
+              },
+              {
+                "time": 1793129400,
+                "open": 347.1700134277344,
+                "high": 347.55999755859375,
+                "low": 346.29998779296875,
+                "close": 347.0799865722656,
+                "volume": 3996685,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793133000
+              },
+              {
+                "time": 1793194200,
+                "open": 346.885009765625,
+                "high": 347.17999267578125,
+                "low": 344.6199951171875,
+                "close": 344.65509033203125,
+                "volume": 5253743,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793197800
+              },
+              {
+                "time": 1793197800,
+                "open": 344.69000244140625,
+                "high": 345.6499938964844,
+                "low": 344.57000732421875,
+                "close": 345.55999755859375,
+                "volume": 2725796,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793201400
+              },
+              {
+                "time": 1793201400,
+                "open": 345.54998779296875,
+                "high": 345.7784118652344,
+                "low": 344.81640625,
+                "close": 345.510009765625,
+                "volume": 1705408,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793205000
+              },
+              {
+                "time": 1793205000,
+                "open": 345.5299987792969,
+                "high": 346.32989501953125,
+                "low": 345.3299865722656,
+                "close": 345.4649963378906,
+                "volume": 2114439,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793208600
+              },
+              {
+                "time": 1793208600,
+                "open": 345.45599365234375,
+                "high": 345.79998779296875,
+                "low": 344.1000061035156,
+                "close": 344.6650085449219,
+                "volume": 2637779,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793212200
+              }
+            ],
+            "indicator": {
+              "time": 1793208600,
+              "fast": 345.1710205078125,
+              "slow": 345.3783554077148,
+              "signal": "sell",
+              "provisional": false
+            },
+            "account": {
+              "initial_cash": 10000.0,
+              "cash": 0.00031381127136,
+              "quantity": 28.921514,
+              "cost_basis": 9999.999686188728,
+              "market_value": 9968.233869942078,
+              "realized_pnl": 0.0,
+              "unrealized_pnl": -31.76581624665028,
+              "equity": 9968.23418375335,
+              "total_pnl": -31.76581624665028,
+              "fees_paid": 1.0,
+              "return_pct": -0.3176581624665028
+            },
+            "recent_fills": [
+              {
+                "order_id": 1,
+                "time": 1793125800,
+                "side": "buy",
+                "quantity": 28.921514,
+                "price": 345.72877776,
+                "fee": 1.0,
+                "realized_pnl": 0.0,
+                "cash_after": 0.00031381127136
+              }
+            ]
+          },
+          "response": {
+            "decision": {
+              "action": "hold",
+              "reason": "SMA crossover occurred at 1793208600 with fast SMA 345.17 and slow SMA 345.38, generating a sell signal. Market value is down 31.77 from cost basis, but no new crossover to confirm trend reversal.",
+              "evidence_time": 1793208600
+            },
+            "validation": "accepted",
+            "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+            "raw_response": "{\n  \"action\": \"hold\",\n  \"reason\": \"SMA crossover occurred at 1793208600 with fast SMA 345.17 and slow SMA 345.38, generating a sell signal. Market value is down 31.77 from cost basis, but no new crossover to confirm trend reversal.\",\n  \"evidence_time\": 1793208600\n}",
+            "usage": {
+              "prompt_tokens": 4000,
+              "completion_tokens": 99,
+              "total_tokens": 4099,
+              "cost": 0,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 0,
+                "upstream_inference_prompt_cost": 0,
+                "upstream_inference_completions_cost": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "action_taken": "hold; no order submitted",
+            "account_after": {
+              "initial_cash": 10000.0,
+              "cash": 0.00031381127136,
+              "quantity": 28.921514,
+              "cost_basis": 9999.999686188728,
+              "market_value": 9968.233869942078,
+              "realized_pnl": 0.0,
+              "unrealized_pnl": -31.76581624665028,
+              "equity": 9968.23418375335,
+              "total_pnl": -31.76581624665028,
+              "fees_paid": 1.0,
+              "return_pct": -0.3176581624665028
+            },
+            "record_id": "0673b4843f484cba965f958b961a602f"
+          }
+        },
+        {
+          "id": "773a6f15d5094d4eba666f459e56274d",
+          "kind": "decision",
+          "created_at": 1796920972.030922,
+          "bot_id": "900d26c0bdf34728b072fc03c2ddd611",
+          "symbol": "AAPL",
+          "context": {
+            "symbol": "AAPL",
+            "simulation_only": true,
+            "source": {
+              "mode": "recorded Yahoo replay with LIVE AI calls",
+              "dataset_id": "44e37cd3c962fa3baec80b76b5460a86be9dd819960fa5817843ff0878b0fc7c",
+              "processed_bars": 47,
+              "fetched_at": 1795099465.369311
+            },
+            "parameters": {
+              "short": 5,
+              "long": 20
+            },
+            "candles": [
+              {
+                "time": 1792690200,
+                "open": 346.1400146484375,
+                "high": 346.92999267578125,
+                "low": 345.260009765625,
+                "close": 346.30999755859375,
+                "volume": 3143113,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792693800
+              },
+              {
+                "time": 1792693800,
+                "open": 346.30999755859375,
+                "high": 347.44000244140625,
+                "low": 345.69000244140625,
+                "close": 347.04998779296875,
+                "volume": 5338632,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792697400
+              },
+              {
+                "time": 1792697400,
+                "open": 347.05999755859375,
+                "high": 348.3599853515625,
+                "low": 347.0252990722656,
+                "close": 348.32000732421875,
+                "volume": 5457629,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792701000
+              },
+              {
+                "time": 1792762200,
+                "open": 349.1099853515625,
+                "high": 351.7300109863281,
+                "low": 346.956787109375,
+                "close": 347.30999755859375,
+                "volume": 9921618,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792765800
+              },
+              {
+                "time": 1792765800,
+                "open": 347.2900085449219,
+                "high": 348.4100036621094,
+                "low": 346.42999267578125,
+                "close": 348.2049865722656,
+                "volume": 4793109,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792769400
+              },
+              {
+                "time": 1792769400,
+                "open": 348.2300109863281,
+                "high": 348.3500061035156,
+                "low": 346.80999755859375,
+                "close": 346.82501220703125,
+                "volume": 3646082,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792773000
+              },
+              {
+                "time": 1792773000,
+                "open": 346.8399963378906,
+                "high": 347.44000244140625,
+                "low": 345.75,
+                "close": 346.2300109863281,
+                "volume": 4883644,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792776600
+              },
+              {
+                "time": 1792776600,
+                "open": 346.25,
+                "high": 346.70001220703125,
+                "low": 345.7900085449219,
+                "close": 346.30999755859375,
+                "volume": 2840155,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792780200
+              },
+              {
+                "time": 1792780200,
+                "open": 346.29998779296875,
+                "high": 347.0799865722656,
+                "low": 346.0400085449219,
+                "close": 346.6400146484375,
+                "volume": 1697726,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792783800
+              },
+              {
+                "time": 1792783800,
+                "open": 346.6400146484375,
+                "high": 347.9100036621094,
+                "low": 346.57000732421875,
+                "close": 347.7250061035156,
+                "volume": 11531479,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792787400
+              },
+              {
+                "time": 1793021400,
+                "open": 343.8999938964844,
+                "high": 346.2149963378906,
+                "low": 341.0299987792969,
+                "close": 345.4599914550781,
+                "volume": 7504703,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793025000
+              },
+              {
+                "time": 1793025000,
+                "open": 345.39630126953125,
+                "high": 347.0899963378906,
+                "low": 345.1099853515625,
+                "close": 345.6499938964844,
+                "volume": 3515103,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793028600
+              },
+              {
+                "time": 1793028600,
+                "open": 345.5,
+                "high": 345.8500061035156,
+                "low": 343.8500061035156,
+                "close": 344.69000244140625,
+                "volume": 2603290,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793032200
+              },
+              {
+                "time": 1793032200,
+                "open": 344.7049865722656,
+                "high": 344.7049865722656,
+                "low": 342.1600036621094,
+                "close": 343.79998779296875,
+                "volume": 3198323,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793035800
+              },
+              {
+                "time": 1793035800,
+                "open": 343.7900085449219,
+                "high": 343.9700012207031,
+                "low": 342.43011474609375,
+                "close": 343.19000244140625,
+                "volume": 2534061,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793039400
+              },
+              {
+                "time": 1793039400,
+                "open": 343.19000244140625,
+                "high": 344.05999755859375,
+                "low": 342.45001220703125,
+                "close": 343.55999755859375,
+                "volume": 2959716,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793043000
+              },
+              {
+                "time": 1793043000,
+                "open": 343.57501220703125,
+                "high": 344.75,
+                "low": 343.44500732421875,
+                "close": 343.9800109863281,
+                "volume": 3768600,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793046600
+              },
+              {
+                "time": 1793107800,
+                "open": 343.1650085449219,
+                "high": 345.1000061035156,
+                "low": 342.3900146484375,
+                "close": 344.75,
+                "volume": 5578507,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793111400
+              },
+              {
+                "time": 1793111400,
+                "open": 344.75,
+                "high": 347.7799987792969,
+                "low": 344.75,
+                "close": 347.3500061035156,
+                "volume": 5006297,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793115000
+              },
+              {
+                "time": 1793115000,
+                "open": 347.3399963378906,
+                "high": 347.6050109863281,
+                "low": 345.8299865722656,
+                "close": 346.25201416015625,
+                "volume": 2617824,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793118600
+              },
+              {
+                "time": 1793118600,
+                "open": 346.260009765625,
+                "high": 346.8699951171875,
+                "low": 345.2124938964844,
+                "close": 345.489990234375,
+                "volume": 2129795,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793122200
+              },
+              {
+                "time": 1793122200,
+                "open": 345.5,
+                "high": 346.2200012207031,
+                "low": 345.3800048828125,
+                "close": 345.56500244140625,
+                "volume": 2094812,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793125800
+              }
+            ],
+            "indicator": {
+              "time": 1793122200,
+              "fast": 345.88140258789065,
+              "slow": 345.86510162353517,
+              "signal": "buy",
+              "provisional": false
+            },
+            "account": {
+              "initial_cash": 10000.0,
+              "cash": 10000.0,
+              "quantity": 0.0,
+              "cost_basis": 0.0,
+              "market_value": 0.0,
+              "realized_pnl": 0.0,
+              "unrealized_pnl": 0.0,
+              "equity": 10000.0,
+              "total_pnl": 0.0,
+              "fees_paid": 0.0,
+              "return_pct": 0.0
+            },
+            "recent_fills": []
+          },
+          "response": {
+            "decision": {
+              "action": "buy",
+              "reason": "SMA crossover detected: fast SMA (345.88) crossed above slow SMA (345.87) at 1793122200, generating a buy signal.",
+              "evidence_time": 1793122200
+            },
+            "validation": "accepted",
+            "model": "nvidia/nemotron-3.5-lightning:free",
+            "raw_response": "{\n  \"action\": \"buy\",\n  \"reason\": \"SMA crossover detected: fast SMA (345.88) crossed above slow SMA (345.87) at 1793122200, generating a buy signal.\",\n  \"evidence_time\": 1793122200\n}",
+            "usage": {
+              "prompt_tokens": 3800,
+              "completion_tokens": 78,
+              "total_tokens": 3878,
+              "cost": 0,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 0,
+                "upstream_inference_prompt_cost": 0,
+                "upstream_inference_completions_cost": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "action_taken": "queued simulated buy; no same-bar fill",
+            "account_after": {
+              "initial_cash": 10000.0,
+              "cash": 10000.0,
+              "quantity": 0.0,
+              "cost_basis": 0.0,
+              "market_value": 0.0,
+              "realized_pnl": 0.0,
+              "unrealized_pnl": 0.0,
+              "equity": 10000.0,
+              "total_pnl": 0.0,
+              "fees_paid": 0.0,
+              "return_pct": 0.0
+            },
+            "record_id": "773a6f15d5094d4eba666f459e56274d"
+          }
+        },
+        {
+          "id": "6e28f10a5dcb4b9b8d28093a8742ff64",
+          "kind": "decision",
+          "created_at": 1796920969.639542,
+          "bot_id": "900d26c0bdf34728b072fc03c2ddd611",
+          "symbol": "AAPL",
+          "context": {
+            "symbol": "AAPL",
+            "simulation_only": true,
+            "source": {
+              "mode": "recorded Yahoo replay with LIVE AI calls",
+              "dataset_id": "44e37cd3c962fa3baec80b76b5460a86be9dd819960fa5817843ff0878b0fc7c",
+              "processed_bars": 39,
+              "fetched_at": 1795099465.369311
+            },
+            "parameters": {
+              "short": 5,
+              "long": 20
+            },
+            "candles": [
+              {
+                "time": 1792600200,
+                "open": 343.4700012207031,
+                "high": 344.760009765625,
+                "low": 343.3699951171875,
+                "close": 344.4200134277344,
+                "volume": 1912690,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792603800
+              },
+              {
+                "time": 1792603800,
+                "open": 344.42498779296875,
+                "high": 345.05999755859375,
+                "low": 344.1000061035156,
+                "close": 344.8800048828125,
+                "volume": 2093890,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792607400
+              },
+              {
+                "time": 1792607400,
+                "open": 344.8900146484375,
+                "high": 345.0299987792969,
+                "low": 343.42999267578125,
+                "close": 344.1600036621094,
+                "volume": 2665710,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792611000
+              },
+              {
+                "time": 1792611000,
+                "open": 344.1600036621094,
+                "high": 344.5799865722656,
+                "low": 343.82000732421875,
+                "close": 344.05499267578125,
+                "volume": 2660610,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792614600
+              },
+              {
+                "time": 1792675800,
+                "open": 344.93499755859375,
+                "high": 347.2799987792969,
+                "low": 343.2200012207031,
+                "close": 343.2749938964844,
+                "volume": 6672551,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792679400
+              },
+              {
+                "time": 1792679400,
+                "open": 343.2500915527344,
+                "high": 345.79998779296875,
+                "low": 342.2799987792969,
+                "close": 345.010009765625,
+                "volume": 4297744,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792683000
+              },
+              {
+                "time": 1792683000,
+                "open": 345.0400085449219,
+                "high": 346.3999938964844,
+                "low": 344.2900085449219,
+                "close": 346.2550048828125,
+                "volume": 4392824,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792686600
+              },
+              {
+                "time": 1792686600,
+                "open": 346.2550048828125,
+                "high": 346.4700012207031,
+                "low": 345.1199951171875,
+                "close": 346.135009765625,
+                "volume": 3239861,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792690200
+              },
+              {
+                "time": 1792690200,
+                "open": 346.1400146484375,
+                "high": 346.92999267578125,
+                "low": 345.260009765625,
+                "close": 346.30999755859375,
+                "volume": 3143113,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792693800
+              },
+              {
+                "time": 1792693800,
+                "open": 346.30999755859375,
+                "high": 347.44000244140625,
+                "low": 345.69000244140625,
+                "close": 347.04998779296875,
+                "volume": 5338632,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792697400
+              },
+              {
+                "time": 1792697400,
+                "open": 347.05999755859375,
+                "high": 348.3599853515625,
+                "low": 347.0252990722656,
+                "close": 348.32000732421875,
+                "volume": 5457629,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792701000
+              },
+              {
+                "time": 1792762200,
+                "open": 349.1099853515625,
+                "high": 351.7300109863281,
+                "low": 346.956787109375,
+                "close": 347.30999755859375,
+                "volume": 9921618,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792765800
+              },
+              {
+                "time": 1792765800,
+                "open": 347.2900085449219,
+                "high": 348.4100036621094,
+                "low": 346.42999267578125,
+                "close": 348.2049865722656,
+                "volume": 4793109,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792769400
+              },
+              {
+                "time": 1792769400,
+                "open": 348.2300109863281,
+                "high": 348.3500061035156,
+                "low": 346.80999755859375,
+                "close": 346.82501220703125,
+                "volume": 3646082,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792773000
+              },
+              {
+                "time": 1792773000,
+                "open": 346.8399963378906,
+                "high": 347.44000244140625,
+                "low": 345.75,
+                "close": 346.2300109863281,
+                "volume": 4883644,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792776600
+              },
+              {
+                "time": 1792776600,
+                "open": 346.25,
+                "high": 346.70001220703125,
+                "low": 345.7900085449219,
+                "close": 346.30999755859375,
+                "volume": 2840155,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792780200
+              },
+              {
+                "time": 1792780200,
+                "open": 346.29998779296875,
+                "high": 347.0799865722656,
+                "low": 346.0400085449219,
+                "close": 346.6400146484375,
+                "volume": 1697726,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792783800
+              },
+              {
+                "time": 1792783800,
+                "open": 346.6400146484375,
+                "high": 347.9100036621094,
+                "low": 346.57000732421875,
+                "close": 347.7250061035156,
+                "volume": 11531479,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1792787400
+              },
+              {
+                "time": 1793021400,
+                "open": 343.8999938964844,
+                "high": 346.2149963378906,
+                "low": 341.0299987792969,
+                "close": 345.4599914550781,
+                "volume": 7504703,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793025000
+              },
+              {
+                "time": 1793025000,
+                "open": 345.39630126953125,
+                "high": 347.0899963378906,
+                "low": 345.1099853515625,
+                "close": 345.6499938964844,
+                "volume": 3515103,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793028600
+              },
+              {
+                "time": 1793028600,
+                "open": 345.5,
+                "high": 345.8500061035156,
+                "low": 343.8500061035156,
+                "close": 344.69000244140625,
+                "volume": 2603290,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793032200
+              },
+              {
+                "time": 1793032200,
+                "open": 344.7049865722656,
+                "high": 344.7049865722656,
+                "low": 342.1600036621094,
+                "close": 343.79998779296875,
+                "volume": 3198323,
+                "volume_known": true,
+                "complete": true,
+                "source": "Yahoo Finance historical OHLCV",
+                "source_time": 1793035800
+              }
+            ],
+            "indicator": {
+              "time": 1793032200,
+              "fast": 345.4649963378906,
+              "slow": 345.9707504272461,
+              "signal": "sell",
+              "provisional": false
+            },
+            "account": {
+              "initial_cash": 10000.0,
+              "cash": 10000.0,
+              "quantity": 0.0,
+              "cost_basis": 0.0,
+              "market_value": 0.0,
+              "realized_pnl": 0.0,
+              "unrealized_pnl": 0.0,
+              "equity": 10000.0,
+              "total_pnl": 0.0,
+              "fees_paid": 0.0,
+              "return_pct": 0.0
+            },
+            "recent_fills": []
+          },
+          "response": {
+            "decision": {
+              "action": "hold",
+              "reason": "Invalid model response blocked; no simulated order submitted",
+              "evidence_time": 1793032200
+            },
+            "validation": "blocked",
+            "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+            "raw_response": "{\n  \"action\": \"sell\",\n  \"reason\": \"Fast SMA (5) crossed below slow SMA (20) at 1793032200, with fast value 345.46 and slow 345.97, confirming bearish crossover.\",\n  \"evidence_time\": 1793032200\n}",
+            "usage": {
+              "prompt_tokens": 3851,
+              "completion_tokens": 86,
+              "total_tokens": 3937,
+              "cost": 0,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 0,
+                "upstream_inference_prompt_cost": 0,
+                "upstream_inference_completions_cost": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "action_taken": "hold; no order submitted",
+            "account_after": {
+              "initial_cash": 10000.0,
+              "cash": 10000.0,
+              "quantity": 0.0,
+              "cost_basis": 0.0,
+              "market_value": 0.0,
+              "realized_pnl": 0.0,
+              "unrealized_pnl": 0.0,
+              "equity": 10000.0,
+              "total_pnl": 0.0,
+              "fees_paid": 0.0,
+              "return_pct": 0.0
+            },
+            "record_id": "6e28f10a5dcb4b9b8d28093a8742ff64"
+          }
+        }
+      ]
+    },
+    "real_decision": {
+      "decision": {
+        "action": "hold",
+        "reason": "SMA fast 352.76 above slow 352.48 but no completed crossover event detected in the latest candle. Price action stalled near the moving average cluster with no clear directional thrust. Waiting for a definitive cross.",
+        "evidence_time": 1795033800
+      },
+      "validation": "accepted",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "raw_response": "{\n  \"action\": \"hold\",\n  \"reason\": \"SMA fast 352.76 above slow 352.48 but no completed crossover event detected in the latest candle. Price action stalled near the moving average cluster with no clear directional thrust. Waiting for a definitive cross.\",\n  \"evidence_time\": 1795033800\n}",
+      "usage": {
+        "prompt_tokens": 3880,
+        "completion_tokens": 83,
+        "total_tokens": 3963,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "action_taken": "hold; no order submitted",
+      "account_after": {
+        "initial_cash": 10000.0,
+        "cash": 10000.0,
+        "quantity": 0.0,
+        "cost_basis": 0.0,
+        "market_value": 0.0,
+        "realized_pnl": 0.0,
+        "unrealized_pnl": 0.0,
+        "equity": 10000.0,
+        "total_pnl": 0.0,
+        "fees_paid": 0.0,
+        "return_pct": 0.0
+      },
+      "record_id": "eb17efb3683248279f8f8e6790bf7bc7"
+    },
+    "real_chat": {
+      "answer": "**Recorded Snapshot (Yahoo Finance, dataset `44e37cd3`):** 20 completed 1-hour candles for AAPL ending 1795033800 (Jul 19, 2025 13:30 UTC).\n\n**SMA Values (at 1795033800):**\n*   **Fast (5-period):** 352.757\n*   **Slow (20-period):** 352.482\n*   **Signal:** None (HOLD). Fast > Slow, but no crossover event detected on this completed bar.\n\n**Simulated Account (Paper):**\n*   **Equity:** $10,000.00 (All cash, 0 shares).\n*   **PnL:** $0.00 (0.00% return).\n*   **Status:** Flat. No fills recorded.\n\n*Uncertainty: Values derived solely from supplied historical snapshot; not live.*",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 3906,
+        "completion_tokens": 222,
+        "total_tokens": 4128,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "image_sha256": null,
+      "image_sent": false,
+      "action_taken": "Explanation only; cannot submit orders",
+      "record_id": "b7bb824412a34551b2b868bc7de37b22"
+    },
+    "real_chart_vision": {
+      "answer": "The chart displays 1-hour OHLCV candles (Yahoo Finance historical data) with green/red bodies and volume bars below. Two SMA lines are plotted: SMA 5 (yellow, 352.76) and SMA 20 (blue, 352.48). The latest candle (1795033800) closed at 352.29, with the SMA 5 crossing above SMA 20 at 17:30:00 UTC, triggering a \"BUY\" signal. The last observed price is 352.29 USD (source data age: 1048m 31s). All values are exact from the context; the image shows visual patterns (e.g., \"SELL\" labels, crossover points) that align with these numbers but are not independently verifiable. Uncertainty arises from the simulated nature (coursework prototype) and reliance on historical, non-live data.",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "usage": {
+        "prompt_tokens": 5487,
+        "completion_tokens": 211,
+        "total_tokens": 5698,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "image_sha256": "354f4cd493e582342191f803bf5f29d53583f4180760ee4f6a4047e597ff2fc2",
+      "image_sent": true,
+      "action_taken": "Explanation only; cannot submit orders",
+      "record_id": "9fa79443ff774cf494fdb86841f80ddc"
+    },
+    "anthropic_history": {
+      "symbol": "ANT",
+      "interval": "1h",
+      "source": "Yahoo Finance via yfinance.history; unadjusted regular-session OHLCV",
+      "fetched_at": 1796921007.078161,
+      "id": "faae4f6d3e5805fbb55190a2fe439c4c8adbade11f4c2f36877b005ba19a98a5"
+    },
+    "anthropic_stream_database_failure_replay": {
+      "feed": {
+        "state": "live",
+        "transport": "connected",
+        "detail": "Yahoo observations received and committed to SQLite",
+        "source": "Yahoo Finance WebSocket",
+        "source_age_seconds": 4.11909294128418,
+        "last_live_receipt": 1796921006.741051,
+        "server_time": 1796921007.119093,
+        "stats": {
+          "revisions": 121,
+          "identities": 72,
+          "source_time": 1796921003.0,
+          "received_at": 1796921006.7390158,
+          "receipts": {
+            "new": 72,
+            "revision": 49
+          },
+          "highwater": 132182
+        }
+      },
+      "saved_candles": 3,
+      "socket_equals_committed_sqlite": true,
+      "current_live": true,
+      "unavailable_preserves_candles": true,
+      "replay_prefix_events_checked": 3,
+      "fixed_replay_boundary": 132182
+    },
+    "real_two_way_audio_and_selected_account": {
+      "input": "Deliberately synthesized fictional spoken question",
+      "input_pcm_bytes": 76592,
+      "turns": [
+        {
+          "kind": "audio-input",
+          "output_pcm_bytes": 419520,
+          "output_seconds": 8.74,
+          "turn_complete": true,
+          "transcripts": [
+            {
+              "role": "user",
+              "text": "What does hold mean in the simulated market account?"
+            },
+            {
+              "role": "assistant",
+              "text": "Data is recorded from "
+            },
+            {
+              "role": "assistant",
+              "text": "a session fetched"
+            },
+            {
+              "role": "assistant",
+              "text": " on September 18,"
+            },
+            {
+              "role": "assistant",
+              "text": " 2026, and"
+            },
+            {
+              "role": "assistant",
+              "text": " HOLD means taking"
+            },
+            {
+              "role": "assistant",
+              "text": " no new action;"
+            },
+            {
+              "role": "assistant",
+              "text": " please reconnect to refresh"
+            },
+            {
+              "role": "assistant",
+              "text": " your context."
+            }
+          ]
+        },
+        {
+          "kind": "text-input",
+          "output_pcm_bytes": 546240,
+          "output_seconds": 11.38,
+          "turn_complete": true,
+          "transcripts": [
+            {
+              "role": "assistant",
+              "text": "Data recorded on "
+            },
+            {
+              "role": "assistant",
+              "text": "September 18, 2026,"
+            },
+            {
+              "role": "assistant",
+              "text": " shows the selected"
+            },
+            {
+              "role": "assistant",
+              "text": " simulated account equity"
+            },
+            {
+              "role": "assistant",
+              "text": " is 9,760.41"
+            },
+            {
+              "role": "assistant",
+              "text": " dollars,"
+            },
+            {
+              "role": "assistant",
+              "text": " and please reconnect"
+            },
+            {
+              "role": "assistant",
+              "text": " to refresh your context."
+            }
+          ]
+        }
+      ],
+      "model": "gemini-3.8-live",
+      "selected_bot_context_matches": true,
+      "context_account": {
+        "initial_cash": 10000.0,
+        "cash": 9760.414722057616,
+        "quantity": 0.0,
+        "cost_basis": 0.0,
+        "market_value": 0.0,
+        "realized_pnl": -239.5852779423834,
+        "unrealized_pnl": 0.0,
+        "equity": 9760.414722057616,
+        "total_pnl": -239.5852779423834,
+        "fees_paid": 4.0,
+        "return_pct": -2.395852779423834
+      }
+    }
+  },
+  "failures": {},
+  "scope": "Real providers, real Yahoo recording and live observations. Audio input is deliberately synthesized fictional speech, not human microphone capture.",
+  "saved_demo_preserved": true
+}

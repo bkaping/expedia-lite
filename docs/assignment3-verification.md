@@ -64,3 +64,5 @@ The prior Vue implementation is preserved in `frontend/src/stillpoint.js` and re
 The separate `/stillpoint` implementation and its existing backend tests remain intact while the market workstation gains indicators and simulated accounting. No new Stillpoint model or safety-resource validation is claimed in this part.
 
 December9,2026: Part4.3 extends only the separate market entry with AI/chat/vision/audio. Stillpoint routes, canonical steps, browser-local support panel and data boundaries were preserved; the complete backend suite and shared frontend build remain part of regression verification.
+
+December10 market-only fixes added ANT, selected-account voice grounding, complete audio responses and stale-response guards. Stillpoint implementation remains unchanged. Full backend regression and the shared Vue production build passed.
