@@ -38,3 +38,5 @@
 - Explicit bot start, five-decision maximum, durable cursors/state and stop-on-restart; late provider completion must not override stop. Live fills require receipts after the checked AI response. Historical AI calls receive only processed prefixes.
 - Live audio is a backend relay, not browser TTS. Keep microphone opt-in, cleanup on error/disconnect and 60-second cap. Do not persist personal microphone audio/transcripts.
 - Keep Part 4.3 report, verification/evidence, design, README, AI disclosure, selected prompts and handoff current. Distinguish mock tests, live provider evidence on recorded data and new live market receipts.
+
+- Keep supported market instruments in backend `store.SYMBOLS` (currently AAPL, MSFT, ANT, BTC-USD); align the Vue selector and reuse the allowlist for speech. Voice must receive the selected bot/dataset/account scope. Discard late AI/voice responses after scope changes. Supply server-generated UTC labels rather than asking models to convert raw epochs.

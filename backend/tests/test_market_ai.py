@@ -131,6 +131,14 @@ class AITests(unittest.TestCase):
                 with self.assertRaises(ProviderError): client.complete([])
                 network.assert_not_called()
 
+    def test_interrupted_provider_http_body_becomes_sanitized_service_error(self):
+        from http.client import IncompleteRead
+        with patch('app.market.ai.provider.urlopen',side_effect=IncompleteRead(b'secret-partial-body',20)):
+            with self.assertRaises(ProviderError) as error:
+                FreeModelClient.request('https://openrouter.ai/api/v1/chat/completions',{},'fake-test-key')
+        self.assertIn('IncompleteRead',str(error.exception))
+        self.assertNotIn('secret',str(error.exception))
+
     def test_audio_frames_validation_transcript_and_failure_payloads(self):
         value=audio_input({'type':'audio','data':'AAAAAA=='})
         self.assertEqual(value['realtimeInput']['audio']['mimeType'],'audio/pcm;rate=16000')

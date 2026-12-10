@@ -62,7 +62,7 @@ Choose BTC-USD and Recorded replay. Recorded data is never proof of a new live c
 
 ```bash
 .venv/bin/python -m unittest discover -s backend/tests -v
-node --test frontend/src/indicators.test.js frontend/src/voice.test.js
+node --test frontend/src/indicators.test.js frontend/src/voice.test.js frontend/src/ai-api.test.js
 npm --prefix frontend run build
 # With the backend running and fresh BTC-USD observations available:
 .venv/bin/python scripts/verify_market_live.py

@@ -1,0 +1,80 @@
+{
+  "scope": "Post-fix real-provider UTC grounding check on isolated account",
+  "chat": {
+    "answer": "Recorded snapshot: indicator time_utc \"2026-10-30T18:30:00Z\"; source fetched_at_utc \"2026-11-19T14:44:25.369311Z\". Simulated equity: 9918.166987025257. No current completed SMA crossover; HOLD.",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "usage": {
+      "prompt_tokens": 4287,
+      "completion_tokens": 97,
+      "total_tokens": 4384,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "image_sha256": null,
+    "image_sent": false,
+    "action_taken": "Explanation only; cannot submit orders"
+  },
+  "chat_source_context": {
+    "mode": "recorded Yahoo snapshot",
+    "dataset_id": "44e37cd3c962fa3baec80b76b5460a86be9dd819960fa5817843ff0878b0fc7c",
+    "fetched_at": 1795099465.369311,
+    "fetched_at_utc": "2026-11-19T14:44:25.369311Z"
+  },
+  "chat_indicator_context": {
+    "time": 1793385000,
+    "fast": 345.6788330078125,
+    "slow": 346.78926849365234,
+    "signal": null,
+    "provisional": false,
+    "time_utc": "2026-10-30T18:30:00Z"
+  },
+  "voice_context": {
+    "source": {
+      "mode": "recorded Yahoo snapshot",
+      "dataset_id": "44e37cd3c962fa3baec80b76b5460a86be9dd819960fa5817843ff0878b0fc7c",
+      "fetched_at": 1795099465.369311,
+      "fetched_at_utc": "2026-11-19T14:44:25.369311Z"
+    },
+    "indicator": {
+      "time": 1793385000,
+      "fast": 345.6788330078125,
+      "slow": 346.78926849365234,
+      "signal": null,
+      "provisional": false,
+      "time_utc": "2026-10-30T18:30:00Z"
+    },
+    "account": {
+      "initial_cash": 10000.0,
+      "cash": 9918.166987025257,
+      "quantity": 0.0,
+      "cost_basis": 0.0,
+      "market_value": 0.0,
+      "realized_pnl": -81.83301297474368,
+      "unrealized_pnl": 0.0,
+      "equity": 9918.166987025257,
+      "total_pnl": -81.83301297474368,
+      "fees_paid": 2.0,
+      "return_pct": -0.8183301297474368
+    },
+    "account_source": "selected AI bot"
+  },
+  "spoken_text": "Your simulated account equity is 9,918.16 based on data recorded at 2026-11-19T14:44:25.369311Z.",
+  "audio_bytes": 644160,
+  "complete_turn": true
+}

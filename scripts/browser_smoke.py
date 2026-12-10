@@ -86,6 +86,14 @@ try:
     # CI has no provider secrets: invalid/unavailable paths must stay usable.
     click('[data-testid="ai-decision"]')
     wait(lambda:'HOLD' in text('.ai-panel .ai-reply'))
+    # Explicit empty-proxy fixture reproduces the student's vision JSON error.
+    request('POST',base+'/execute/sync',{'script':"window.visionOriginalFetch=window.fetch;window.fetch=(url,options)=>String(url).endsWith('/api/ai/vision')?Promise.resolve(new Response('',{status:502})):window.visionOriginalFetch(url,options);",'args':[]})
+    click('[data-testid="ai-vision"]')
+    wait(lambda:'temporarily unavailable' in text('.ai-panel [role="alert"]'))
+    assert 'Unexpected end of JSON' not in text('.ai-panel')
+    request('POST',base+'/execute/sync',{'script':'window.fetch=window.visionOriginalFetch;','args':[]})
+    click('[data-testid="ai-vision"]')
+    wait(lambda:'not configured' in text('.ai-panel [role="alert"]'))
     # Explicit browser double: an AAPL reply must not appear after switching to ANT.
     request('POST',base+'/execute/sync',{'script':"window.demoOriginalFetch=window.fetch; window.fetch=(url,options)=>String(url).endsWith('/api/ai/chat') ? new Promise(resolve=>{window.finishDemoChat=()=>resolve(new Response(JSON.stringify({answer:'OUTDATED AAPL TEST REPLY',model:'explicit-browser-double',action_taken:'Explanation only'}),{status:200,headers:{'Content-Type':'application/json'}}))}) : window.demoOriginalFetch(url,options);",'args':[]})
     click('[data-testid="ai-chat"]')

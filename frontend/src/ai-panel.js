@@ -1,12 +1,6 @@
 import { ref,computed,onMounted,onBeforeUnmount,watch } from 'vue'
 import { startVoice } from './voice.js'
-const base=import.meta.env.VITE_API_BASE_URL||''
-async function api(path,body) {
-  const response=await fetch(base+'/api/ai'+path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
-  const value=await response.json()
-  if(!response.ok)throw new Error(typeof value.detail==='string'?value.detail:'AI request failed')
-  return value
-}
+import { requestAI as api } from './ai-api.js'
 export default {
  props:['symbol','mode','datasetId','captureChart'],
  setup(props) {

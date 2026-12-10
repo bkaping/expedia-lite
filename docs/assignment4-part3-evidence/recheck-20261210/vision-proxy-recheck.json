@@ -1,0 +1,38 @@
+{
+  "transport": "Through the same Vite proxy as the browser",
+  "elapsed_seconds": 4.498577582882717,
+  "status": 200,
+  "content_type": "application/json",
+  "body_bytes": 1111,
+  "response": {
+    "answer": "Recorded AAPL candles show an initial close near 356.40, then a decline to lows around 349.67\u2013350.48, followed by a partial recovery to closes near 351.89\u2013353.52. SMA lines: fast 352.7570, slow 352.4824 at 2026-11-18T20:30:00Z; fast is above slow, indicating no completed crossover. Visual inference: candles fluctuate around the nearly flat SMA lines. Account: $10,000 cash, no positions, no fills. Simulated only; no real trades or advice.",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "usage": {
+      "prompt_tokens": 5581,
+      "completion_tokens": 162,
+      "total_tokens": 5743,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "image_sha256": "6707db99c4ff9b94bba044cca96bdb49c8bcb2a2d99211044f70bd7dcd1700c7",
+    "image_sent": true,
+    "action_taken": "Explanation only; cannot submit orders",
+    "record_id": "bb2695350dc843338289c5d0f6893aaa"
+  }
+}

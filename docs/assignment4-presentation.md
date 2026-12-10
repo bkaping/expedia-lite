@@ -47,7 +47,7 @@ SAY: “This separate SMA-only baseline tests all161 recorded hourly bars. It fi
 
 DO: Point to the blocked HOLD and mention the report/verification document.
 
-SAY: “The main design decision is that AI proposes and code controls execution. A malformed response becomes HOLD. There are66 backend tests and five frontend tests, and the GitHub build and browser checks passed. Tests cover invalid responses, unavailable services, accounting, causal fills and audio cleanup. SMA calculations also agree with pandas. Failure tests use explicit mocked providers. The recorded prices are genuine Yahoo history; the saved successful AI and speech calls used real providers. No new live-market AI fill is claimed. Free services can be unavailable, explanations can be wrong, and historical results omit realistic liquidity and other market effects.”
+SAY: “The main design decision is that AI proposes and code controls execution. A malformed response becomes HOLD. There are67 backend tests and eleven frontend tests, and the GitHub build and browser checks passed. Tests cover invalid responses, unavailable services, accounting, causal fills and audio cleanup. SMA calculations also agree with pandas. Failure tests use explicit mocked providers. The recorded prices are genuine Yahoo history; the saved successful AI and speech calls used real providers. No new live-market AI fill is claimed. Free services can be unavailable, explanations can be wrong, and historical results omit realistic liquidity and other market effects.”
 
 Leave about10seconds for transition/questions. If a call is slow, explain its context and move on; do not repeatedly restart the bot or voice session.
 

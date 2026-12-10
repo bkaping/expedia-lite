@@ -3,6 +3,7 @@ import json
 import os
 import ssl
 import time
+from http.client import HTTPException
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 import certifi
@@ -56,5 +57,5 @@ class FreeModelClient:
                 return json.load(response)
         except HTTPError as error:
             raise ProviderError(f'AI provider unavailable (HTTP {error.code}); no paid fallback') from error
-        except (URLError,TimeoutError,ValueError,OSError) as error:
+        except (URLError,TimeoutError,ValueError,OSError,HTTPException) as error:
             raise ProviderError(f'AI provider unavailable ({type(error).__name__}); no paid fallback') from error
