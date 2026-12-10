@@ -125,4 +125,17 @@ class MarketTests(unittest.TestCase):
         self.assertEqual(feed.status('AAPL')['state'],'stale')
         self.assertIsNone(feed.status('AAPL')['last_live_receipt'])
 
+    def test_bounded_candle_repair_keeps_earlier_history_and_repairs_later_volume(self):
+        for i in range(70):
+            self.tick(i*60,100+i,1000+i*10)
+            self.store.finalize(self.t+i*60+60)
+        original=self.store.snapshot('AAPL')
+        self.tick(20*60+5,200,1205,received=self.t+70*60)
+        current=self.store.snapshot('AAPL')
+        self.assertEqual(current[:20],original[:20])
+        self.assertEqual(current[20]['candle']['high'],200)
+        self.assertEqual(current[20]['candle']['volume'],15)
+        self.assertEqual(current[21]['candle']['volume'],5)
+        self.assertEqual(current[22:],original[22:])
+
 if __name__=='__main__': unittest.main()

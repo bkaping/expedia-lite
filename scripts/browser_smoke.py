@@ -78,8 +78,16 @@ try:
     wait(lambda:'PAPER STRATEGY ACTIVE' in text('.strategy-panel .bar-state'))
     click('[data-testid="stop-paper"]')
     wait(lambda:'PAPER STRATEGY STOPPED' in text('.strategy-panel .bar-state'))
+    # CI has no provider secrets: invalid/unavailable paths must stay usable.
+    click('[data-testid="ai-decision"]')
+    wait(lambda:'HOLD' in text('.ai-panel .ai-reply'))
+    click('[data-testid="ai-chat"]')
+    wait(lambda:'not configured' in text('.ai-panel [role="alert"]'))
+    click('[data-testid="audio-connect"]')
+    wait(lambda:'failed' in text('.ai-panel'))
+    assert 'No fake voice connection' in text('.ai-panel [role="alert"]')
     png=request('GET',base+'/screenshot')
     Path('/tmp/strategy-browser.png').write_bytes(base64.b64decode(png))
-    print('Browser PASS: real recorded dataset, SMA overlays/readout, backtest/account/fills, invalid windows, paper start/stop.')
+    print('Browser PASS: real recorded dataset, SMA overlays/readout, backtest/account/fills, invalid windows, paper start/stop, AI HOLD, unavailable chat and audio failure.')
 finally:
     request('DELETE',base)

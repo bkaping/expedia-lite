@@ -1,0 +1,31 @@
+# Assignment 4, Part 2 — Indicators, Simulated Trading, and Backtesting
+
+Completed November 19, 2026. All trading is simulated. Parts 4.1 and the former Stillpoint application are preserved; Part 4.3 AI/audio is outside this submission.
+
+**GitHub repository and submitted implementation:** [bkaping/expedia-lite, commit `3cb1c52b26dea7ce42731fda5879eb81290f47fe`](https://github.com/bkaping/expedia-lite/tree/3cb1c52b26dea7ce42731fda5879eb81290f47fe), on branch `codex/assignment4-2`. This report is saved separately after pinning that code/evidence version.
+
+**One video:** [Watch/download the 40-second Part 4.2 demonstration](https://raw.githubusercontent.com/bkaping/expedia-lite/3cb1c52b26dea7ce42731fda5879eb81290f47fe/docs/assignment4-part2-evidence/part4-2-demo.mp4). Actual browser captures sampled once per second, with captions and cuts: SMA lines/crossovers, historical account/equity, orders/fills, and forward paper-account start/stop. It is silent and uses no generated chart animation. The live clip had no new crossover, so it does not claim a live paper fill; historical fills and deterministic forward-fill tests are identified separately.
+
+## Completed behavior and design decisions
+
+The Vue chart displays configurable SMA(5)/SMA(20) and BUY/SELL crossovers. Only completed observed-bar closes advance confirmed indicators; unfinished values are labeled provisional and cannot place orders. FastAPI/SQLite preserve the existing Yahoo live stream, revisions and replay.
+
+Optional forward paper accounts seed indicators without historical trades, then process new closed-candle signals and later received quotes. Persisted event cursors prevent duplicate execution; late corrections do not rewrite prior fills. Starting another account requires stopping the active one. Stops cancel pending orders and retain any position.
+
+Historical backtests use immutable Yahoo hourly snapshots. The engine processes bars sequentially: a signal from an earlier close can fill only at a later available open. Run parameters, dataset identity, orders, fills and equity remain saved and reopenable. Defaults: $10,000 initial cash, long only, fractional units truncated to six decimals, $1 per fill, and five basis points adverse slippage. Decimal accounting includes entry fees in cost basis; realized P/L uses net exit proceeds; open positions retain unrealized P/L without forced final liquidation. [Design, schema and formulas](https://github.com/bkaping/expedia-lite/blob/3cb1c52b26dea7ce42731fda5879eb81290f47fe/docs/design.md).
+
+## Verification and observed results
+
+**50 backend tests, two frontend indicator tests, and the production build pass.** Batch and incremental calculations match pandas rolling means/crossovers across 1,200 seeded prices and three window pairs. Tests also cover the published TradingView example, unfinished candles, future-prefix invariance, next-open timing, durable restart, duplicate/late events, invalid inputs and known accounting examples.
+
+The genuine recorded Yahoo AAPL sample contains 161 completed hourly bars. API/reference verification found maximum SMA error **5.68 × 10⁻¹⁴**, all crossover agreement, exact saved-run reopening and valid account identities. Its default run produced **10 orders, nine fills, four closed exits, $9,615.64 equity, −3.84% return and 5.92% completed-bar maximum drawdown**. Realized P/L was −$345.79; unrealized P/L was −$38.58 on 27.294663 remaining units, after $9 of fees. The loss was retained without profitable-result tuning.
+
+A clean Git archive of the submitted code passed all 50 backend tests using the installed Python environment, plus a fresh `npm ci`, both frontend tests and build. The push-triggered [GitHub Actions workflow](https://github.com/bkaping/expedia-lite/blob/3cb1c52b26dea7ce42731fda5879eb81290f47fe/.github/workflows/checks.yml) also runs a persistent Chrome browser regression using the recorded Yahoo sample with live feed disabled. [Submitted implementation CI run — passed](https://github.com/bkaping/expedia-lite/actions/runs/44550305626), including the Chrome browser regression. Local browser checks verified keyboard controls, visible results and a 390px layout without page overflow. [Detailed verification, screenshots and machine-readable evidence](https://github.com/bkaping/expedia-lite/blob/3cb1c52b26dea7ce42731fda5879eb81290f47fe/docs/assignment4-part2-verification.md).
+
+## Process, limitations and reproduction
+
+One revised approach separated historical next-open fills from forward paper fills: an old interval open could already be known before a live signal, so forward fills now require a later received quote. Tests reject pre-signal receipts and verify the actual quote sets the fill price. A zero-low synthetic fixture was rejected and repaired without weakening dataset validation. [Curated evidence and revisions](https://github.com/bkaping/expedia-lite/blob/3cb1c52b26dea7ce42731fda5879eb81290f47fe/docs/evidence-log.md), [selected prompts](https://github.com/bkaping/expedia-lite/blob/3cb1c52b26dea7ce42731fda5879eb81290f47fe/prompts/selected-prompts.md), and [AI-use disclosure](https://github.com/bkaping/expedia-lite/blob/3cb1c52b26dea7ce42731fda5879eb81290f47fe/AI-USE.md) explain Codex's role. No subagent, new dependency or AI trading model was used.
+
+The strategy avoids look-ahead within its supplied bar sequence, but downloaded history is not a point-in-time archive. A surviving-symbol sample can introduce survivorship bias, and repeated parameter selection risks overfitting. No out-of-sample performance is established. Unadjusted bars, uncredited dividends/splits, gaps, fixed costs and omitted liquidity/latency limit realism. This remains a single-process localhost prototype with no authentication or broker integration. [Startup, automatic SQLite initialization and offline sample instructions](https://github.com/bkaping/expedia-lite/blob/3cb1c52b26dea7ce42731fda5879eb81290f47fe/README.md) require no Yahoo credential; `.env` and generated databases remain ignored.
+
+The pinned README, video and API evidence URLs returned HTTP 200 without authentication. Upload **only this `report.md`** to Canvas; source code and the video remain in the linked public repository.

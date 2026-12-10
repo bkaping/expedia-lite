@@ -79,3 +79,11 @@ Decision: retain Part 4.1 source/revision/replay behavior; add closed-only SMA(5
 Revised approach: historical “next open” fills cannot be reused blindly for forward paper trading because the old open may already have occurred when a signal becomes known. Forward fills instead use the first eligible next-interval received quote. Tests verify that a pre-signal receipt cannot fill and that the actual later quote, rather than the interval’s older open, sets the price. A malformed synthetic OHLC fixture initially had a zero low and correctly failed dataset validation; the fixture was repaired without weakening validation. Test clock timing was also corrected so a late-revision check did not accidentally advance a different candle to completion.
 
 Evidence: pandas/batch/incremental comparisons, Decimal known-account example, future-prefix invariance, durable restart/idempotence, saved Yahoo run/API equality, and the actual GitHub Actions browser run. See [Part 4.2 verification](../docs/assignment4-part2-verification.md). Historical loss was retained; no parameter search or profitable-outcome claim was added.
+
+## Assignment 4.3 selected prompts and revisions
+
+- Student: “just complete part 3” — build decision API, automated simulated bot, grounded chat, chart vision and live two-way audio; preserve earlier coursework and free-tier constraint.
+- Decision system prompt: return only strict JSON action/reason/evidence_time; confirm the current completed SMA crossover or HOLD; never supply quantity, price, tools or real trades. Application code independently checks every action.
+- Chat/vision: use only the provided workstation context; label recorded/simulated values and uncertainty. Vision receives actual chart bytes and separates visual inference from exact indicator values.
+- Audio: explain the fixed workstation snapshot in short spoken answers, no tools/broker/trade execution. Reconnect to refresh context.
+- Revisions from checks: separate full chart vision context from bot prefix; stop-inference compare-and-swap; post-response live receipt eligibility; validate screenshot MIME; reject empty synthesized audio fixture rather than calling timeout a passing observation.

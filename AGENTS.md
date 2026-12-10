@@ -29,3 +29,12 @@
 - Use Decimal for simulated cash/cost basis/fees. Test accounting identities, known examples, next-bar causality, prefix invariance, unfinished candles, pandas reference agreement and incremental/batch agreement.
 - Run `.github/workflows/checks.yml` on pushes: backend and frontend indicator tests, production build, and browser regression against the explicitly included real Yahoo historical snapshot. CI never depends on a live market.
 - Keep `docs/assignment4-part2-verification.md`, report, design, README, handoff, AI disclosure and curated evidence current. Explain look-ahead, survivorship and overfitting limits. Preserve all earlier coursework boundaries.
+
+## Assignment 4.3 extension
+
+- Current scope explicitly extends Part 4.2 with AI decisions/bot, grounded chat, actual chart-image vision and Gemini Live two-way PCM speech; preserve both archived submissions. All actions remain simulated, with no broker.
+- FastAPI alone owns provider keys/calls; root ignored `.env` only. Use OpenRouter zero-priced routes, no paid fallback, and a Gemini project with billing disabled. Do not infer billing status from a configured key.
+- Completed SMA crossover is a gate. Strict schema, matching candle identity, direction, position, staleness and causal fill timing precede any AI simulated action. Never execute chat, vision or voice text.
+- Explicit bot start, five-decision maximum, durable cursors/state and stop-on-restart; late provider completion must not override stop. Live fills require receipts after the checked AI response. Historical AI calls receive only processed prefixes.
+- Live audio is a backend relay, not browser TTS. Keep microphone opt-in, cleanup on error/disconnect and 60-second cap. Do not persist personal microphone audio/transcripts.
+- Keep Part 4.3 report, verification/evidence, design, README, AI disclosure, selected prompts and handoff current. Distinguish mock tests, live provider evidence on recorded data and new live market receipts.

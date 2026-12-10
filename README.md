@@ -1,6 +1,6 @@
-# Market workstation — Assignment 4.2
+# Market workstation — Assignment 4.3
 
-Local Vue + FastAPI + SQLite dashboard for Yahoo Finance streaming observations. **Part 4.2:** SMA(5)/SMA(20) overlays and crossovers, optional forward paper accounts, and historical backtests with persisted simulated orders, fills, cash, positions and P/L. Part 4.1 live streaming, source age, revisions and replay remain intact. All trading is simulated; no broker, AI market decisions or audio is connected.
+Local Vue + FastAPI + SQLite dashboard for Yahoo Finance streaming observations. **Part 4.2:** SMA(5)/SMA(20) overlays and crossovers, optional forward paper accounts, and historical backtests with persisted simulated orders, fills, cash, positions and P/L. Part 4.1 live streaming, source age, revisions and replay remain intact. Part 4.3 adds checked AI decisions, an explicitly started AI paper bot, grounded chat, actual chart-image interpretation and Gemini Live two-way speech. All trading remains simulated; no broker is connected.
 
 ## Start from a clean checkout
 
@@ -21,9 +21,21 @@ npm ci
 npm run dev -- --host 127.0.0.1
 ```
 
-Open [localhost:5173](http://127.0.0.1:5173). Vite proxies HTTP **and WebSockets** under `/api` to port 8000. SQLite initializes automatically at `backend/data/market.db` (WAL, schema version 2); no manual SQL or Yahoo credential is required. Optional settings go in ignored root `.env`, using `.env.example`. No browser receives credentials. Bind to loopback only: feed controls are intended for a single trusted local user.
+Open [localhost:5173](http://127.0.0.1:5173). Vite proxies HTTP **and WebSockets** under `/api` to port 8000. SQLite initializes automatically at `backend/data/market.db` (WAL, schema version 3); no manual SQL or Yahoo credential is required. Optional settings go in ignored root `.env`, using `.env.example`. No browser receives credentials. Bind to loopback only: feed controls are intended for a single trusted local user.
 
 Choose AAPL, MSFT, or BTC-USD. Yahoo subscribes once in the backend, independently of browser tabs. The chart starts with real received observations; it does not invent historical candles. Stocks may be quiet outside market hours. Source age is measured from Yahoo's timestamp, separately from receipt time and browser connectivity. “Live” requires a source age and recent receipt within 30 seconds. Closed means the minute elapsed, not that every exchange trade was observed. Volume is an **observed change in Yahoo's cumulative counter**, with unknown/reset handling; crypto's rolling counter is not exchange trade volume. See [design limitations](docs/design.md).
+
+## AI decisions, chatbot, chart vision and live speech
+
+Add `OPENROUTER_API_KEY` and `GEMINI_API_KEY` to ignored root `.env` using `.env.example`, then restart FastAPI. Use a Gemini project **with billing disabled**. OpenRouter uses `openrouter/free`, caps text token prices at zero and blocks paid model overrides. There is no paid fallback. Provider free quotas/availability can change; an API key alone does not prove its billing settings. No new dependencies were added.
+
+1. Choose **Historical backtest → Load included AAPL snapshot** for reproducible recorded data, or **Live feed** for fresh Yahoo observations. Old prices are labeled; stale live evidence blocks decisions.
+2. **Review current decision** saves a proposal only. **Start AI bot** creates a separate $10,000 simulated account. A completed SMA(5)/SMA(20) crossover triggers a model call; strict JSON, exact candle identity, direction and position checks must pass. Invalid/unavailable responses become HOLD. The bot stops after at most five decisions; restarting FastAPI stops active AI bots. Polling the UI never calls a model.
+3. The AI account, fill table and decision audit show outcomes. Historical AI runs process only the current prefix and fill at a later open. Live AI orders wait for an eligible quote received after the checked response. The ordinary SMA-only paper account/backtest remains separate.
+4. **Ask chatbot** shares selected candles, indicator values, account and recent fills. **Interpret chart image** also sends the actual chart PNG to a vision-capable free model. Explanations cannot submit orders.
+5. **Connect live audio**, then **Enable microphone** and allow access to talk. Headphones avoid feedback. You can also send a text prompt for a spoken response. Gemini Live receives a fixed selected market/account snapshot and real PCM audio through FastAPI; no key reaches the browser. Input 16 kHz/output 24 kHz; sessions end after 60 seconds. Disconnect/failure stops microphone tracks. Audio/transcripts are not persisted by the application. Provider processing/privacy terms still apply.
+
+[Part 4.3 verification](docs/assignment4-part3-verification.md), [live model/bot/audio evidence](docs/assignment4-part3-evidence), and [submission report](report.md) distinguish real provider observations from mocked failure tests. Submit only `report.md` to Canvas. Earlier [Part 4.2 report](reports/assignment4-part2/report.md) remains archived.
 
 ## Indicators, simulated account, and historical backtest
 
@@ -50,7 +62,7 @@ Choose BTC-USD and Recorded replay. Recorded data is never proof of a new live c
 
 ```bash
 .venv/bin/python -m unittest discover -s backend/tests -v
-node --test frontend/src/indicators.test.js
+node --test frontend/src/indicators.test.js frontend/src/voice.test.js
 npm --prefix frontend run build
 # With the backend running and fresh BTC-USD observations available:
 .venv/bin/python scripts/verify_market_live.py

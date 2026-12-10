@@ -1,8 +1,8 @@
-# Market workstation design — Parts 4.1 and 4.2
+# Market workstation design — Parts 4.1–4.3
 
 ## Boundaries and data flow
 
-Vue owns display, keyboard controls, chart navigation and visible simulation choices. FastAPI owns Yahoo access, SQLite, confirmed strategy logic, paper accounts and historical backtests. All trades are simulated. No broker or new LLM call exists. Stillpoint remains separately preserved at `/stillpoint`; its skill/crisis-panel/data boundaries are unchanged. [Archived Part 4.1 design](assignment4-part1-design.md) details raw observation identity, late revisions and replay.
+Vue owns display, keyboard controls, chart navigation and visible simulation choices. FastAPI owns Yahoo access, SQLite, confirmed strategy logic, paper accounts and historical backtests. All trades are simulated. No broker exists. FastAPI also owns the Part 4.3 checked AI and audio integrations. Stillpoint remains separately preserved at `/stillpoint`; its skill/crisis-panel/data boundaries are unchanged. [Archived Part 4.1 design](assignment4-part1-design.md) details raw observation identity, late revisions and replay.
 
 ```mermaid
 flowchart LR
@@ -79,4 +79,23 @@ Validation rejects invalid windows/nonfinite assumptions, absent datasets and to
 
 ## Verification and limits
 
-See [Part 4.2 verification](assignment4-part2-verification.md) for deterministic/pandas/accounting checks, genuine Yahoo evidence, browser controls, and GitHub Actions results. CI runs on pushes/PRs using the real recorded sample with live feed disabled; the runner's preinstalled Chrome/ChromeDriver requires no new app dependency. No brokerage connection, AI decision, backtesting optimization, portfolio risk model or Part 4.3 audio/chat/vision exists.
+See [Part 4.2 verification](assignment4-part2-verification.md) for deterministic/pandas/accounting checks, genuine Yahoo evidence, browser controls, and GitHub Actions results. CI runs on pushes/PRs using the real recorded sample with live feed disabled; the runner's preinstalled Chrome/ChromeDriver requires no new app dependency. No brokerage connection, parameter optimization or portfolio risk model exists. Part 4.3 behavior is specified below.
+
+## Part 4.3 AI data flow and checks
+
+`Yahoo / saved dataset → completed SMA(5)/SMA(20) → context → OpenRouter → CheckedDecision → application gate → pending simulated order → eligible later fill → Decimal ledger → SQLite → Vue`. Historical bot context contains only the processed prefix, last 22 candles, current indicator, account and five recent fills. Live bot context uses an event-ID boundary. Source mode, dataset identity/fetch time or live event boundary accompanies context. Bot indicator state remains causal even when an older candle is later revised.
+
+The model returns exactly `action`, `reason`, `evidence_time`. Pydantic forbids extra fields and coercion; application code checks candle identity, crossover direction, existing position and live source freshness (90 seconds). HOLD is always allowed. No model supplies quantity, price, executable code or a broker instruction. Invalid/unavailable responses save blocked HOLD with sanitized errors. Manual reviews never order. AI bot orders reference the saved decision ID; only the simulator calculates six-decimal units, $1 fee, five-basis-point adverse slippage and Decimal balances. Live orders require a later interval quote received after the model returned; recorded runs use later available opens. Each AI bot has its own account, separate from the SMA-only paper account.
+
+Explicit start creates one active bot globally; five decision calls maximum. Restart stops active AI bots and cancels pending orders. The UI poller is read-only. A compare-and-swap on `active, updated_at` discards a slow result if stop occurred while inference ran. No database transaction is held across provider latency. Stored decision response is finalized with the action taken; thereafter it is retained as audit evidence.
+
+| Table (schema version 3) | Key fields | Purpose |
+|---|---|---|
+| `ai_bots` | UUID PK, symbol, dataset_id, active, created_at, updated_at, cursor, position, state JSON, error | Durable simulator/Decimal ledger, orders/fills, causal progress and stop state |
+| `ai_records` | UUID PK, created_at, kind, bot_id FK, symbol, context JSON, response JSON | Exact numeric/source context, raw response, checked decision/explanation, model, usage/cost and action |
+
+Initialization is automatic alongside earlier tables; databases/WAL and credentials remain ignored. Chat receives the selected context and user question; vision adds the actual chart canvas as a PNG. Vision records an image digest rather than image bytes. Neither route has a trading capability. Natural-language explanations may be wrong even if numeric rules pass. Ordinary prompts/questions are sent to the provider, but are not saved as user-message history; public market/account snapshots and generated explanations are retained. Do not enter private information.
+
+`/api/ai/audio` relays backend-authenticated Gemini Live WebSockets. Setup includes a fixed selected snapshot, no tools and AUDIO output. Browser microphone PCM16/16 kHz and optional text travel to Gemini; PCM16/24 kHz plus transcriptions return. Worklet capture, playback scheduling and interruption handling run in Vue. Origin restricts to local Vite pages; session cap60s/input4MB; setup/provider/transport errors close both sides and stop browser tracks. No personal audio/transcripts are saved. Reconnect refreshes the snapshot. The development harness separately saves a deliberately synthesized fictional question's provider response as public evidence.
+
+API: `GET /api/ai/status`, `POST /decision`, `/chat`, `/vision`, `/bots`; `GET /bots/latest`, `/bots/{id}`, `/records`; `POST /bots/{id}/stop`; WebSocket `/audio`. Request scope is symbol plus optional dataset/bot ID; vision additionally validates image MIME/signature/size. Credentials never reach Vue; zero-price OpenRouter restrictions and Gemini billing-disabled project are separate cost controls. Single trusted localhost user, no authentication/multi-user isolation. Provider availability, quotas and model output are not guaranteed.

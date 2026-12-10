@@ -1,0 +1,366 @@
+{
+  "checked_at": 1796876922.8256462,
+  "input": "Locally synthesized fictional question, streamed as PCM16; not a personal microphone recording",
+  "input_pcm_bytes": 76592,
+  "audio_received_bytes": 276480,
+  "transcripts": [
+    {
+      "role": "user",
+      "text": "What does hold mean in the simulated market account?"
+    },
+    {
+      "role": "assistant",
+      "text": "In this simulated "
+    },
+    {
+      "role": "assistant",
+      "text": "environment, HOLD"
+    },
+    {
+      "role": "assistant",
+      "text": " means maintaining"
+    },
+    {
+      "role": "assistant",
+      "text": " your current position"
+    },
+    {
+      "role": "assistant",
+      "text": " without buying"
+    },
+    {
+      "role": "assistant",
+      "text": " or selling. All"
+    },
+    {
+      "role": "assistant",
+      "text": " trades are simulated,"
+    }
+  ],
+  "model": "gemini-3.8-live",
+  "context": {
+    "symbol": "AAPL",
+    "simulation_only": true,
+    "source": {
+      "mode": "live observed candles",
+      "event_boundary": 108973
+    },
+    "parameters": {
+      "short": 5,
+      "long": 20
+    },
+    "candles": [
+      {
+        "close": 345.99,
+        "complete": true,
+        "high": 346.07,
+        "low": 345.908,
+        "observations": 42,
+        "open": 345.95,
+        "source": "Yahoo Finance WebSocket",
+        "source_time": 1796410919.0,
+        "time": 1796410860,
+        "volume": 32139,
+        "volume_known": true
+      },
+      {
+        "close": 346.015,
+        "complete": true,
+        "high": 346.085,
+        "low": 345.925,
+        "observations": 41,
+        "open": 345.96,
+        "source": "Yahoo Finance WebSocket",
+        "source_time": 1796410979.0,
+        "time": 1796410920,
+        "volume": 32951,
+        "volume_known": true
+      },
+      {
+        "close": 346.03,
+        "complete": true,
+        "high": 346.055,
+        "low": 345.98,
+        "observations": 40,
+        "open": 346.01,
+        "source": "Yahoo Finance WebSocket",
+        "source_time": 1796411038.0,
+        "time": 1796410980,
+        "volume": 24196,
+        "volume_known": true
+      },
+      {
+        "close": 346.0351,
+        "complete": true,
+        "high": 346.09,
+        "low": 345.995,
+        "observations": 37,
+        "open": 346.05,
+        "source": "Yahoo Finance WebSocket",
+        "source_time": 1796411099.0,
+        "time": 1796411040,
+        "volume": 27786,
+        "volume_known": true
+      },
+      {
+        "close": 345.96,
+        "complete": true,
+        "high": 346.08,
+        "low": 345.94,
+        "observations": 48,
+        "open": 346.04,
+        "source": "Yahoo Finance WebSocket",
+        "source_time": 1796411159.0,
+        "time": 1796411100,
+        "volume": 45629,
+        "volume_known": true
+      },
+      {
+        "close": 345.9,
+        "complete": true,
+        "high": 345.99,
+        "low": 345.85,
+        "observations": 41,
+        "open": 345.99,
+        "source": "Yahoo Finance WebSocket",
+        "source_time": 1796411218.0,
+        "time": 1796411160,
+        "volume": 29239,
+        "volume_known": true
+      },
+      {
+        "close": 345.87,
+        "complete": true,
+        "high": 345.97,
+        "low": 345.84,
+        "observations": 46,
+        "open": 345.91,
+        "source": "Yahoo Finance WebSocket",
+        "source_time": 1796411279.0,
+        "time": 1796411220,
+        "volume": 46154,
+        "volume_known": true
+      },
+      {
+        "close": 346.015,
+        "complete": true,
+        "high": 346.165,
+        "low": 345.88,
+        "observations": 37,
+        "open": 345.88,
+        "source": "Yahoo Finance WebSocket",
+        "source_time": 1796411339.0,
+        "time": 1796411280,
+        "volume": 35425,
+        "volume_known": true
+      },
+      {
+        "close": 345.99,
+        "complete": true,
+        "high": 346.08,
+        "low": 345.94,
+        "observations": 34,
+        "open": 346.03,
+        "source": "Yahoo Finance WebSocket",
+        "source_time": 1796411398.0,
+        "time": 1796411340,
+        "volume": 22968,
+        "volume_known": true
+      },
+      {
+        "close": 345.9525,
+        "complete": true,
+        "high": 346.0399,
+        "low": 345.9375,
+        "observations": 33,
+        "open": 346.03,
+        "source": "Yahoo Finance WebSocket",
+        "source_time": 1796411451.0,
+        "time": 1796411400,
+        "volume": 19108,
+        "volume_known": true
+      },
+      {
+        "close": 346.01,
+        "complete": true,
+        "high": 346.06,
+        "low": 345.93,
+        "observations": 34,
+        "open": 345.93,
+        "source": "Yahoo Finance WebSocket",
+        "source_time": 1796411519.0,
+        "time": 1796411460,
+        "volume": 18952,
+        "volume_known": true
+      },
+      {
+        "close": 345.97,
+        "complete": true,
+        "high": 346.01,
+        "low": 345.9,
+        "observations": 34,
+        "open": 346.01,
+        "source": "Yahoo Finance WebSocket",
+        "source_time": 1796411578.0,
+        "time": 1796411520,
+        "volume": 15276,
+        "volume_known": true
+      },
+      {
+        "close": 345.945,
+        "complete": true,
+        "high": 345.98,
+        "low": 345.88,
+        "observations": 37,
+        "open": 345.975,
+        "source": "Yahoo Finance WebSocket",
+        "source_time": 1796411639.0,
+        "time": 1796411580,
+        "volume": 17211,
+        "volume_known": true
+      },
+      {
+        "close": 346.21,
+        "complete": true,
+        "high": 346.215,
+        "low": 345.98,
+        "observations": 35,
+        "open": 345.98,
+        "source": "Yahoo Finance WebSocket",
+        "source_time": 1796411699.0,
+        "time": 1796411640,
+        "volume": 32347,
+        "volume_known": true
+      },
+      {
+        "close": 346.18,
+        "complete": true,
+        "high": 346.27,
+        "low": 346.142,
+        "observations": 35,
+        "open": 346.18,
+        "source": "Yahoo Finance WebSocket",
+        "source_time": 1796411759.0,
+        "time": 1796411700,
+        "volume": 30375,
+        "volume_known": true
+      },
+      {
+        "close": 346.0,
+        "complete": true,
+        "high": 346.19,
+        "low": 346.0,
+        "observations": 39,
+        "open": 346.19,
+        "source": "Yahoo Finance WebSocket",
+        "source_time": 1796411819.0,
+        "time": 1796411760,
+        "volume": 27217,
+        "volume_known": true
+      },
+      {
+        "close": 346.01,
+        "complete": true,
+        "high": 346.04,
+        "low": 345.93,
+        "observations": 37,
+        "open": 345.98,
+        "source": "Yahoo Finance WebSocket",
+        "source_time": 1796411879.0,
+        "time": 1796411820,
+        "volume": 39796,
+        "volume_known": true
+      },
+      {
+        "close": 346.14,
+        "complete": true,
+        "high": 346.14,
+        "low": 345.985,
+        "observations": 36,
+        "open": 346.05,
+        "source": "Yahoo Finance WebSocket",
+        "source_time": 1796411939.0,
+        "time": 1796411880,
+        "volume": 24351,
+        "volume_known": true
+      },
+      {
+        "close": 346.08,
+        "complete": true,
+        "high": 346.145,
+        "low": 346.08,
+        "observations": 37,
+        "open": 346.105,
+        "source": "Yahoo Finance WebSocket",
+        "source_time": 1796411999.0,
+        "time": 1796411940,
+        "volume": 32541,
+        "volume_known": true
+      },
+      {
+        "close": 346.125,
+        "complete": true,
+        "high": 346.125,
+        "low": 345.995,
+        "observations": 35,
+        "open": 346.065,
+        "source": "Yahoo Finance WebSocket",
+        "source_time": 1796412059.0,
+        "time": 1796412000,
+        "volume": 29983,
+        "volume_known": true
+      },
+      {
+        "close": 346.065,
+        "complete": true,
+        "high": 346.15,
+        "low": 346.03,
+        "observations": 26,
+        "open": 346.13,
+        "source": "Yahoo Finance WebSocket",
+        "source_time": 1796412108.0,
+        "time": 1796412060,
+        "volume": 22075,
+        "volume_known": true
+      },
+      {
+        "close": 348.98,
+        "complete": true,
+        "high": 348.98,
+        "low": 348.98,
+        "observations": 1,
+        "open": 348.98,
+        "source": "Yahoo Finance WebSocket",
+        "source_time": 1796876857.0,
+        "time": 1796876820,
+        "volume": 0,
+        "volume_known": false
+      }
+    ],
+    "indicator": {
+      "time": 1796876820,
+      "fast": 346.678,
+      "slow": 346.17338,
+      "signal": null,
+      "provisional": false
+    },
+    "account": {
+      "initial_cash": 10000.0,
+      "cash": 10000.0,
+      "quantity": 0.0,
+      "cost_basis": 0.0,
+      "market_value": 0.0,
+      "realized_pnl": 0.0,
+      "unrealized_pnl": 0.0,
+      "equity": 10000.0,
+      "total_pnl": 0.0,
+      "fees_paid": 0.0,
+      "return_pct": 0.0
+    },
+    "recent_fills": [],
+    "account_source": "latest separate paper account, or initial cash if absent",
+    "rules": "Only confirm the current completed SMA crossover or HOLD. No order sizes, prices, tools or real trades."
+  },
+  "setup_confirmed": true,
+  "success": true
+}

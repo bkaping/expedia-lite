@@ -1,0 +1,116 @@
+{
+  "checked_at": 1796876692.749495,
+  "dataset_id": "44e37cd3c962fa3baec80b76b5460a86be9dd819960fa5817843ff0878b0fc7c",
+  "source": "Recorded Yahoo prices with real zero-cost OpenRouter inference; not mocked",
+  "decision": {
+    "decision": {
+      "action": "hold",
+      "reason": "SMA crossover not confirmed; fast (352.76) and slow (352.48) lines remain close with no clear cross direction at latest timestamp 1795033800.",
+      "evidence_time": 1795033800
+    },
+    "validation": "accepted",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "raw_response": "{\n  \"action\": \"hold\",\n  \"reason\": \"SMA crossover not confirmed; fast (352.76) and slow (352.48) lines remain close with no clear cross direction at latest timestamp 1795033800.\",\n  \"evidence_time\": 1795033800\n}",
+    "usage": {
+      "prompt_tokens": 3880,
+      "completion_tokens": 82,
+      "total_tokens": 3962,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "action_taken": "hold; no order submitted",
+    "account_after": {
+      "initial_cash": 10000.0,
+      "cash": 10000.0,
+      "quantity": 0.0,
+      "cost_basis": 0.0,
+      "market_value": 0.0,
+      "realized_pnl": 0.0,
+      "unrealized_pnl": 0.0,
+      "equity": 10000.0,
+      "total_pnl": 0.0,
+      "fees_paid": 0.0,
+      "return_pct": 0.0
+    },
+    "record_id": "f34860de204d4db0b9e95cac5e700bfe"
+  },
+  "chat": {
+    "answer": "SMA(5) = 352.76, SMA(20) = 352.48 (recorded Yahoo snapshot, 1795033800). No position held (quantity: 0.0). Source mode: recorded Yahoo snapshot. Uncertainty: SMA values are historical calculations from provided OHLCV data; no real-time updates or trade execution implied. Account shows flat cash position with $10,000 equity.",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "usage": {
+      "prompt_tokens": 3915,
+      "completion_tokens": 105,
+      "total_tokens": 4020,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "image_sha256": null,
+    "image_sent": false,
+    "action_taken": "Explanation only; cannot submit orders",
+    "record_id": "ed2cda3d4fc4465f9cceab858db69d35"
+  },
+  "vision": {
+    "answer": "The chart shows AAPL/USD hourly candles with a yellow SMA 5 line and blue SMA 20 line. Visually, candles oscillate around both SMAs, with recent price near 352.29. Labels \u201cBUY\u201d and \u201cSELL\u201d appear on the chart, but these are visual annotations, not executed trades.\n\nExact context: last close 352.2900085449219; SMA 5 = 352.7570007324219; SMA 20 = 352.48235778808595. Since fast SMA is above slow SMA, the recorded snapshot indicates a bullish alignment, but the workstation rules only confirm the current completed crossover or HOLD\u2014no trade size, price, or real order is implied.\n\nAccount is simulated: $10,000 cash, 0 quantity, $0 P&L. All data is a recorded Yahoo snapshot, not live. Visual pattern inference is separate from the exact numeric indicator values above.",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "usage": {
+      "prompt_tokens": 5498,
+      "completion_tokens": 238,
+      "total_tokens": 5736,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "image_sha256": "354f4cd493e582342191f803bf5f29d53583f4180760ee4f6a4047e597ff2fc2",
+    "image_sent": true,
+    "action_taken": "Explanation only; cannot submit orders",
+    "record_id": "9972189802f849a5b8ecb63c2408442a",
+    "image_source": "Actual browser evidence from Part 4.2; Original image bytes sent to vision-capable free model"
+  }
+}

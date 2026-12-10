@@ -3,9 +3,10 @@ import { createChart, CandlestickSeries, HistogramSeries, LineSeries, createSeri
 import './market.css'
 import { indicators } from './indicators.js'
 import StrategyPanel from './strategy-panel.js'
+import AiPanel from './ai-panel.js'
 
 createApp({
-  components: { StrategyPanel },
+  components: { StrategyPanel, AiPanel },
   setup() {
     const symbol = ref('AAPL'), mode = ref('live'), connection = ref('connecting')
     const feed = ref(null), bars = ref([]), replayState = ref(''), replayCount = ref(0)
@@ -76,6 +77,7 @@ createApp({
     }
     const switchMode = value => { mode.value=value; connect() }
     const showHistorical = dataset => {historicalMeta.value=dataset;bars.value=dataset.bars.map((candle,i)=>({id:i+1,candle,revision:1,received_at:dataset.fetched_at}));fitted=false;paint()}
+    const captureChart = () => chart.takeScreenshot().toDataURL('image/png')
     const applySettings = settings => {strategyWindows.value=settings;paint()}
     const toggleFeed = async () => {
       try {
@@ -96,11 +98,11 @@ createApp({
       ticker=setInterval(()=>clock.value=Date.now()/1000,1000); connect()
     })
     onBeforeUnmount(()=>{generation++;clearTimeout(retry);clearInterval(ticker);socket?.close();chart?.remove()})
-    return {symbol,mode,connection,feed,bars,latest,ageText,status,price,date,chartEl,connect,switchMode,toggleFeed,replayState,replayCount,error,events,strategyWindows,latestIndicator,lastSignal,historicalMeta,showHistorical,applySettings}
+    return {symbol,mode,connection,feed,bars,latest,ageText,status,price,date,chartEl,connect,switchMode,toggleFeed,replayState,replayCount,error,events,strategyWindows,latestIndicator,lastSignal,historicalMeta,showHistorical,applySettings,captureChart}
   },
   template: `
   <div class="workstation">
-    <aside class="rail"><a class="brand" href="/" aria-label="Market workstation">m<span>•</span></a><span class="rail-line"></span><span class="rail-active" aria-label="Dashboard">▥</span><span class="rail-bottom">4.2</span></aside>
+    <aside class="rail"><a class="brand" href="/" aria-label="Market workstation">m<span>•</span></a><span class="rail-line"></span><span class="rail-active" aria-label="Dashboard">▥</span><span class="rail-bottom">4.3</span></aside>
     <main>
       <header><div><div class="eyebrow">LOCAL MARKET WORKSTATION</div><h1>Market overview<span class="title-dot">.</span></h1></div><div class="course-label">COURSEWORK PROTOTYPE <span>All trading is simulated</span></div></header>
       <nav class="toolbar" aria-label="Chart controls"><div class="instrument"><label for="symbol">INSTRUMENT</label><select id="symbol" v-model="symbol" @change="connect"><option>AAPL</option><option>MSFT</option><option>BTC-USD</option></select><span class="interval">{{mode==='backtest'?'1 hour · historical':'1 minute'}}</span></div><div class="segmented"><button :class="{selected:mode==='live'}" @click="switchMode('live')" :aria-pressed="mode==='live'">Live feed</button><button :class="{selected:mode==='replay'}" @click="switchMode('replay')" :aria-pressed="mode==='replay'">Recorded replay</button><button data-testid="historical-mode" :class="{selected:mode==='backtest'}" @click="switchMode('backtest')" :aria-pressed="mode==='backtest'">Historical backtest</button></div></nav>
@@ -115,6 +117,7 @@ createApp({
         <div class="chart-wrap"><div ref="chartEl" class="chart" role="img" :aria-label="symbol+' observed one-minute candlesticks and volume. Equivalent values are in the table below.'"></div><div v-if="!bars.length" class="empty-chart"><span>Waiting for observations</span><p>{{mode==='live'?'The chart fills only with received Yahoo data.':'No events have played yet.'}}</p></div></div>
         <div class="chart-footer"><span><i class="legend-price"></i>Price · SMA {{strategyWindows.short}} / {{strategyWindows.long}} <i class="legend-volume"></i>{{mode==='backtest'?'Yahoo volume':'Observed volume delta'}}</span><a href="https://www.tradingview.com/" target="_blank" rel="noopener">Charts by TradingView</a></div>
       </section><aside class="pipeline"><div class="eyebrow">DATA PROVENANCE</div><h2>From source to screen</h2><ol><li><span class="step">01</span><div><b>Yahoo Finance</b><p>{{mode==='backtest'?'Recorded hourly historical OHLCV.':'Streaming WebSocket observations.'}} Availability and delay vary.</p></div></li><li><span class="step">02</span><div><b>FastAPI → SQLite</b><p>{{mode==='backtest'?'Immutable hourly dataset and strategy runs are saved in SQLite.':'Raw observations, receipt log, and versioned candles commit before display.'}}</p></div></li><li><span class="step">03</span><div><b>Browser WebSocket</b><p>{{mode==='live'?'Saved snapshot pushed every second.':mode==='backtest'?'Saved dataset and causal strategy run.':'Saved revisions played in receipt order.'}}</p></div></li></ol><dl><dt>Source timestamp</dt><dd>{{date(latest?.candle.source_time)}}</dd><dt>Candle event saved</dt><dd>{{date(latest?.received_at)}}</dd><dt>Browser connection</dt><dd>{{connection}}</dd><dt>{{mode==='backtest'?'Dataset identity':'Candle revision'}}</dt><dd>{{mode==='backtest'?(historicalMeta?.id.slice(0,12) ?? '—'):(latest?.revision ?? '—')}}</dd><dt>Duplicate receipts</dt><dd>{{feed?.stats.receipts.duplicate ?? '—'}}</dd></dl><button class="failure-button" @click="toggleFeed" :disabled="mode!=='live' || connection!=='connected'">{{feed?.state==='unavailable'?'Reconnect Yahoo feed':'Disconnect feed · failure demo'}}</button><p class="fine-print">The failure control affects the local source connection. It preserves stored records.</p></aside></div>
+      <AiPanel :symbol="symbol" :mode="mode" :dataset-id="historicalMeta?.id" :capture-chart="captureChart" />
       <StrategyPanel :symbol="symbol" :mode="mode" @historical="showHistorical" @settings="applySettings" />
       <section class="records"><div class="panel-heading"><div><div class="eyebrow">PERSISTENCE & AUDIT</div><h2>Recent candle records</h2></div><a :href="mode==='backtest'?'/api/strategy/datasets/'+historicalMeta?.id:'/api/market/observations?symbol='+encodeURIComponent(symbol)" target="_blank">{{mode==='backtest'?'Inspect historical dataset ↗':'Inspect raw observations ↗'}}</a></div><div class="table-scroll"><table><thead><tr><th>INTERVAL (UTC)</th><th>OPEN</th><th>HIGH</th><th>LOW</th><th>CLOSE</th><th>VOLUME Δ</th><th>{{mode==='backtest'?'DATASET ROW':'REVISION'}}</th><th>STATE</th></tr></thead><tbody><tr v-for="event in [...bars].reverse().slice(0,5)" :key="event.candle.time"><td>{{date(event.candle.time)}}</td><td>{{price(event.candle.open)}}</td><td>{{price(event.candle.high)}}</td><td>{{price(event.candle.low)}}</td><td>{{price(event.candle.close)}}</td><td>{{event.candle.volume_known?event.candle.volume.toLocaleString():'unknown'}}</td><td>{{mode==='backtest'?'Row '+event.id:'r'+event.revision+' · #'+event.id}}</td><td><span :class="['state-tag',{closed:event.candle.complete}]">{{event.candle.complete?'Closed':'Forming'}}</span></td></tr><tr v-if="!bars.length"><td colspan="8">No stored candles for this view. No synthetic prices are substituted.</td></tr></tbody></table></div></section>
       <footer><span>Yahoo Finance WebSocket · Observed prices, not an exchange trade tape. Closed intervals may have gaps and receive later revisions.</span><a href="/stillpoint">Assignment 3 archive ↗</a></footer>

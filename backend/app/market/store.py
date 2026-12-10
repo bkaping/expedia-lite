@@ -87,16 +87,24 @@ class MarketStore:
                 VALUES(?,?,?,?,?,?,?,?,?,?)""", (identity,revision,symbol,SOURCE,source_time,received_at,price,volume,fingerprint,payload))
             db.execute("INSERT INTO receipts(observation_id,received_at,disposition) VALUES(?,?,?)", (cursor.lastrowid,received_at,disposition))
             # Late observations and volume-baseline changes can affect a later candle too.
-            events = self._rebuild(db, symbol, received_at, disposition)
+            events = self._rebuild(db, symbol, received_at, disposition, int(source_time//60)*60)
             return {"disposition": disposition, "observation_id": cursor.lastrowid, "events": events}
 
-    def _rebuild(self, db, symbol, now, reason):
+    def _rebuild(self, db, symbol, now, reason, start=0):
         rows = db.execute("""SELECT o.* FROM observations o JOIN
-            (SELECT identity,MAX(revision) revision FROM observations WHERE symbol=? GROUP BY identity) latest
-            ON o.identity=latest.identity AND o.revision=latest.revision ORDER BY source_time,id""", (symbol,)).fetchall()
+            (SELECT identity,MAX(revision) revision FROM observations WHERE symbol=? AND source_time>=? GROUP BY identity) latest
+            ON o.identity=latest.identity AND o.revision=latest.revision ORDER BY source_time,id""", (symbol,start)).fetchall()
         bars = {}
         previous = None
         previous_time = None
+        # Only the affected minute and later minutes need repair. Preserve the latest
+        # earlier non-null volume baseline without scanning/rebuilding years of candles.
+        baseline=db.execute("""SELECT o.day_volume,o.source_time FROM observations o
+            WHERE o.symbol=? AND o.source_time<? AND o.day_volume IS NOT NULL
+            AND o.revision=(SELECT MAX(r.revision) FROM observations r WHERE r.identity=o.identity)
+            ORDER BY o.source_time DESC LIMIT 1""",(symbol,start)).fetchone()
+        if baseline:
+            previous,previous_time=baseline
         for row in rows:
             bucket = int(row["source_time"] // 60) * 60
             price = row["price"]
@@ -129,10 +137,10 @@ class MarketStore:
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             # Only rebuild symbols with unfinished bars whose intervals have now ended.
-            symbols = db.execute("""SELECT DISTINCT e.symbol FROM candle_events e WHERE e.id IN
+            symbols = db.execute("""SELECT e.symbol,MIN(e.time) FROM candle_events e WHERE e.id IN
                 (SELECT MAX(id) FROM candle_events GROUP BY symbol,time) AND e.time+60<=?
-                AND json_extract(e.candle,'$.complete')=0""", (now,)).fetchall()
-            return [event for row in symbols for event in self._rebuild(db,row[0],now,"interval_closed")]
+                AND json_extract(e.candle,'$.complete')=0 GROUP BY e.symbol""", (now,)).fetchall()
+            return [event for row in symbols for event in self._rebuild(db,row[0],now,"interval_closed",row[1])]
 
     def snapshot(self, symbol, limit=300):
         with self.connect() as db:

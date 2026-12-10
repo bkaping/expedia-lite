@@ -52,3 +52,17 @@ Final checks also exposed SQLite handles that the Python connection transaction 
 | Trace actual source data into stored runs and visible results | Yahoo sample, API verification, browser screenshots, 40s video | 161 real hourly bars; pandas max SMA error 5.68e-14; saved run reopens identically; account/fill history and equity shown. No new paper crossover occurred during the live clip. |
 
 [Part 4.2 verification](assignment4-part2-verification.md) records exact results, process revision, CI and limitations. No credential, private profile/journal, real account, private third-party content or full chat export is included.
+
+## Assignment 4.3 — December 9, 2026
+
+| Evidence | Result / meaning |
+|---|---|
+| 62 backend tests; four frontend tests; production build | Passed. Explicit fake-provider and audio-failure cases are separate from live checks. |
+| Real OpenRouter decision/chat/vision | Passed; costs reported0. Vision received actual chart image, not a text-only substitute. `assignment4-part3-evidence/live-model-verification.json`. |
+| Real AI bot on recorded Yahoo prefixes | Five calls, one invalid response blocked, four accepted later-open fills; $9,760.41 equity; stopped at cap. `live-bot-verification.json`. No new live-market fill claim. |
+| Actual Gemini Live audio-to-audio | Recognized synthesized fictional spoken question, streamed276,480 output PCM bytes. `live-audio-verification.json` and actual response WAV. |
+| Empty first speech fixture | Sandbox speech service produced zero frames; timed out, regenerated using authorized macOS speech service; nonempty-input assertion added. |
+| Correctness revisions | SQL placeholders, image MIME, stop-during-call race, post-inference quote eligibility, volume-preserving bounded rebuild and matching vision/chart context. |
+| Browser/recording/CI | Actual browser controls and saved evidence; combined captioned demo/process recording linked from root report. CI uses recorded market data and no provider credentials. |
+
+Detailed process, limitations and reproducible commands: [Part4.3 verification](assignment4-part3-verification.md). No credentials or personal recordings are included.
