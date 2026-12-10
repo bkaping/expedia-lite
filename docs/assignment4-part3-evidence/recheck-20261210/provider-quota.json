@@ -1,0 +1,14 @@
+{
+  "date_eastern": "2026-12-10",
+  "source": "GET https://openrouter.ai/api/v1/key; no inference request made",
+  "is_free_tier": true,
+  "billed_usage": 0,
+  "billed_usage_daily": 0,
+  "free_model_daily_requests": {
+    "used": 50,
+    "limit": 50,
+    "remaining": 0
+  },
+  "interpretation": "Daily free-model request allowance exhausted. No paid fallback. Model calls from test and app usage share this allowance.",
+  "reset": "Expected next UTC-day reset is 2026-12-10 19:00 America/New_York, inferred from documented UTC-day policy; no exact reset header was received."
+}
