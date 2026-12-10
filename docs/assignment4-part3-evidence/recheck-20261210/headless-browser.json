@@ -1,0 +1,21 @@
+{
+  "date_eastern": "2026-12-10",
+  "scope": "Isolated headless system Chrome profile on macOS, test backend8002/frontend5174, provider keys blank and live feed disabled",
+  "passed": [
+    "recorded Yahoo sample/backtest rendered",
+    "cash-only paper state and refresh indicator",
+    "Anthropic selection",
+    "checked HOLD",
+    "empty vision response recovery",
+    "actual missing-key vision route",
+    "missing-key chat route",
+    "audio-session failure"
+  ],
+  "test_fixture_problem": {
+    "mechanism": "clear emitted change before Vue input; prior controlled short value5 returned before typing2",
+    "expected_short": "2",
+    "observed_short": "52",
+    "correction": "Use Ctrl+A replacement key events on the Linux ChromeDriver runner; verify actual input value"
+  },
+  "limitations": "This isolated regression does not replace the separately recorded real-provider tests or the student-confirmed microphone and vision checks."
+}
