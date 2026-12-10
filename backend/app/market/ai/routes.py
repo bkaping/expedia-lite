@@ -24,12 +24,14 @@ class Scope(BaseModel):
 class Question(Scope):
     question: str=Field(min_length=3,max_length=600)
     image: str | None=Field(None,max_length=3_000_000)
+    short: int=Field(5,ge=2,le=99)
+    long: int=Field(20,ge=3,le=100)
 
 
 def context(scope):
     check_symbol(scope.symbol)
     try:
-        value=ai.context(scope.symbol,scope.dataset_id,scope.bot_id)
+        value=ai.context(scope.symbol,scope.dataset_id,scope.bot_id,short=getattr(scope,'short',5),long=getattr(scope,'long',20))
         if scope.dataset_id and value['symbol']!=scope.symbol: raise ValueError('Symbol mismatch')
         return value
     except KeyError as error: raise HTTPException(404,str(error)) from error

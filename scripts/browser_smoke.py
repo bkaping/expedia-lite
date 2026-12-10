@@ -76,8 +76,12 @@ try:
     wait(lambda:'Market overview' in text('h1'))
     click('[data-testid="start-paper"]')
     wait(lambda:'PAPER STRATEGY ACTIVE' in text('.strategy-panel .bar-state'))
+    assert 'Cash only' in text('[data-testid="paper-state"]')
+    refreshed=text('[data-testid="paper-refresh"]')
+    wait(lambda:text('[data-testid="paper-refresh"]')!=refreshed)
     click('[data-testid="stop-paper"]')
     wait(lambda:'PAPER STRATEGY STOPPED' in text('.strategy-panel .bar-state'))
+    assert 'frozen' in text('[data-testid="paper-state"]')
     assert 'Anthropic' in text('#symbol')
     click('#symbol option[value="ANT"]')
     wait(lambda:'ANT' in text('.chart-panel h2'))
@@ -86,11 +90,17 @@ try:
     # CI has no provider secrets: invalid/unavailable paths must stay usable.
     click('[data-testid="ai-decision"]')
     wait(lambda:'HOLD' in text('.ai-panel .ai-reply'))
+    # Vision must receive the windows actually displayed after the paper demo changes them.
+    for selector,value in (('[data-testid="short-window"]','2'),('[data-testid="long-window"]','3')):
+        element=find(selector)
+        request('POST',base+'/element/'+element+'/clear',{})
+        request('POST',base+'/element/'+element+'/value',{'text':value+'\ue004'})
     # Explicit empty-proxy fixture reproduces the student's vision JSON error.
-    request('POST',base+'/execute/sync',{'script':"window.visionOriginalFetch=window.fetch;window.fetch=(url,options)=>String(url).endsWith('/api/ai/vision')?Promise.resolve(new Response('',{status:502})):window.visionOriginalFetch(url,options);",'args':[]})
+    request('POST',base+'/execute/sync',{'script':"window.visionOriginalFetch=window.fetch;window.fetch=(url,options)=>String(url).endsWith('/api/ai/vision')?(window.visionRequestBody=JSON.parse(options.body),Promise.resolve(new Response('',{status:502}))):window.visionOriginalFetch(url,options);",'args':[]})
     click('[data-testid="ai-vision"]')
     wait(lambda:'temporarily unavailable' in text('.ai-panel [role="alert"]'))
     assert 'Unexpected end of JSON' not in text('.ai-panel')
+    assert request('POST',base+'/execute/sync',{'script':'return [window.visionRequestBody.short,window.visionRequestBody.long];','args':[]})==[2,3]
     request('POST',base+'/execute/sync',{'script':'window.fetch=window.visionOriginalFetch;','args':[]})
     click('[data-testid="ai-vision"]')
     wait(lambda:'not configured' in text('.ai-panel [role="alert"]'))

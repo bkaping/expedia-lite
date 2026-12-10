@@ -230,4 +230,35 @@ class PersistenceTests(unittest.TestCase):
         stopped=self.service.stop_paper(account['id'])
         self.assertEqual(stopped['result']['orders'][-1]['status'],'cancelled')
 
+    def test_intrabar_quotes_revalue_open_position_and_exit_realizes_pnl(self):
+        for i,p in enumerate([3,2,1,2]):self.tick(i,p)
+        account=self.service.start_paper('AAPL',{**self.parameters,'fee':0,'slippage_bps':0})
+        self.tick(4,3);self.service.advance_paper()
+        t=1800000000+5*60
+        self.market.ingest({'id':'AAPL','time':t*1000,'price':4},t+1)
+        self.service.advance_paper()
+        bought=self.service.paper(account['id'])['result']['account']
+        self.assertEqual(bought['quantity'],250)
+        self.market.ingest({'id':'AAPL','time':(t+10)*1000,'price':5},t+11)
+        self.service.advance_paper()
+        higher=self.service.paper(account['id'])['result']['account']
+        self.assertEqual(higher['equity'],1250)
+        self.assertEqual(higher['unrealized_pnl'],250)
+        self.assertEqual(higher['realized_pnl'],0)
+        self.assertEqual(higher['return_pct'],25)
+        self.market.ingest({'id':'AAPL','time':(t+20)*1000,'price':3.5},t+21)
+        self.service.advance_paper()
+        lower=self.service.paper(account['id'])['result']['account']
+        self.assertEqual(lower['equity'],875)
+        self.assertEqual(lower['unrealized_pnl'],-125)
+        self.assertEqual(lower['return_pct'],-12.5)
+        self.market.finalize(t+60);self.service.advance_paper()
+        self.tick(6,1);self.service.advance_paper()
+        self.tick(7,2);self.service.advance_paper()
+        sold=self.service.paper(account['id'])['result']['account']
+        self.assertEqual(sold['quantity'],0)
+        self.assertEqual(sold['realized_pnl'],-500)
+        self.assertEqual(sold['unrealized_pnl'],0)
+        self.assertEqual(sold['return_pct'],-50)
+
 if __name__=='__main__': unittest.main()

@@ -1,0 +1,12 @@
+{
+  "date_eastern": "2026-12-10",
+  "provenance": "User-confirmed hardware/browser checks in chat, not agent-observed UI automation",
+  "microphone_speakers": {
+    "steps": "Connect live audio, Enable microphone, allow access, ask HOLD question, Stop microphone",
+    "answer": "Yes, I hear the reply"
+  },
+  "chart_vision_after_fix": {
+    "steps": "Refresh the local app, click Interpret chart image",
+    "answer": "Yes, the explanation appears"
+  }
+}

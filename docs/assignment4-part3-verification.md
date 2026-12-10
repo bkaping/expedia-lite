@@ -42,3 +42,5 @@ Final MP4 verified48.0 seconds with one audio track; extracted frames0/16/34/47 
 December10 follow-up: see [pre-demo recheck](assignment4-demo-recheck.md) for66 backend/five frontend checks, real live-provider reruns, ANT history/stream/database/failure/replay, complete speech turns and selected-account correction. Earlier evidence/results stay preserved; the48-second recording predates these follow-up fixes.
 
 Vision-response follow-up:67 backend and11 frontend tests plus build passed, including empty/non-JSON/truncated/interrupted AI responses. Real vision through the website proxy succeeded; its exact original failure cause is unconfirmed. See pre-demo recheck and fresh evidence. The student confirmed actual microphone/speaker operation.
+
+Paper-display follow-up:69 backend/11 frontend tests/build pass. Within-minute quotes revalue a held position in an exact known-price regression; cash-only zero P/L is correct. Browser checks cover the three-second refresh indicator and cash-only/stopped messages. Vision receives displayed2/3 windows in a mocked transport assertion while the AI bot remains5/20.

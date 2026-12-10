@@ -45,7 +45,7 @@ class MarketAI:
             PRAGMA user_version=3;
             ''')
 
-    def context(self,symbol,dataset_id=None,bot_id=None,through=None):
+    def context(self,symbol,dataset_id=None,bot_id=None,through=None,short=5,long=20):
         if bot_id:
             with self.market.connect() as db:
                 row=db.execute('SELECT * FROM ai_bots WHERE id=?',(bot_id,)).fetchone()
@@ -76,7 +76,7 @@ class MarketAI:
             else:
                 bars=[e['candle'] for e in self.market.snapshot(symbol)]
                 source={'mode':'live observed candles','event_boundary':self.market.highwater()}
-            parameters={'short':5,'long':20}
+            parameters={'short':short,'long':long}
             paper=self.simulations.latest_paper(symbol)
             account=paper['result']['account'] if paper else Simulation().result()['account']
             fills=paper['result']['fills'][-5:] if paper else []

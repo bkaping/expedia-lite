@@ -60,6 +60,14 @@ class AITests(unittest.TestCase):
         with self.assertRaises(ValueError): self.ai.context('MSFT',self.data['id'],bot['id'])
         with self.assertRaises(ValueError): self.ai.context('AAPL','another-dataset',bot['id'])
 
+    def test_chart_context_uses_displayed_windows_and_bot_keeps_its_own(self):
+        chart=self.ai.context('AAPL',self.data['id'],through=26,short=2,long=3)
+        self.assertEqual(chart['parameters'],{'short':2,'long':3})
+        self.assertEqual(chart['indicator']['fast'],100)
+        self.assertAlmostEqual(chart['indicator']['slow'],290/3)
+        bot=self.ai.create_bot('AAPL',self.data['id'])
+        self.assertEqual(self.ai.context('AAPL',self.data['id'],bot['id'],short=2,long=3)['parameters'],{'short':5,'long':20})
+
     def test_invalid_json_action_extras_wrong_time_and_conflicting_signal_hold(self):
         for raw in ['not json','{"action":"buy"}',json.dumps({'action':'buy','reason':'a valid explanation','evidence_time':123,'quantity':999}),json.dumps({'action':'sell','reason':'wrong direction signal','evidence_time':123}),json.dumps({'action':'buy','reason':'wrong candle identifier','evidence_time':999}),json.dumps({'action':'buy','reason':'no integer evidence time','evidence_time':'123'})]:
             self.ai.client=FakeClient(raw);value=self.ai.decide(self.context)

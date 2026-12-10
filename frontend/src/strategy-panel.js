@@ -4,7 +4,8 @@ import { createChart, LineSeries, ColorType } from 'lightweight-charts'
 const base=import.meta.env.VITE_API_BASE_URL || ''
 async function api(path,body) {
   const response=await fetch(base+'/api/strategy'+path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
-  const result=await response.json()
+  let result
+  try{result=await response.json()}catch{throw new Error('Strategy service is temporarily unavailable. Check the backend connection and try again.')}
   if(!response.ok) throw new Error(typeof result.detail==='string'?result.detail:'Check strategy settings and try again')
   return result
 }
@@ -14,11 +15,21 @@ export default {
   setup(props,{emit}) {
     const short=ref(5),long=ref(20),initial=ref(10000),fee=ref(1),slippage=ref(5)
     const datasets=ref([]),datasetId=ref(''),dataset=ref(null),runs=ref([]),run=ref(null),paper=ref(null)
-    const busy=ref(false),problem=ref(''),equityEl=ref(null),message=ref('')
+    const busy=ref(false),problem=ref(''),equityEl=ref(null),message=ref(''),lastRefresh=ref(null),refreshProblem=ref('')
     let chart,line,poller,revision=0
     const historical=computed(()=>props.mode==='backtest')
     const result=computed(()=>historical.value?run.value?.result:props.mode==='live'?paper.value?.result:null)
     const account=computed(()=>result.value?.account)
+    const paperState=computed(()=>{
+      if(!paper.value)return ''
+      if(!paper.value.active)return 'Paper strategy stopped. Values are frozen at the last processed quote.'
+      const progress=paper.value.progress
+      if(progress?.pending_side)return 'Pending '+progress.pending_side.toUpperCase()+': waiting for an eligible later quote.'
+      if(account.value?.quantity>0)return 'Holding a simulated position. Incoming quotes update unrealized P/L and return; realized P/L changes after a sale.'
+      if(progress && progress.closed_bars<progress.required_bars)return 'Cash only. Warming up: '+progress.closed_bars+'/'+progress.required_bars+' closed bars. No order until warm-up and a new crossover.'
+      return 'Cash only. Waiting for a new completed SMA BUY crossover. Starting the strategy does not buy immediately.'
+    })
+    const applyPaper=value=>{paper.value=value;lastRefresh.value=Date.now()/1000;refreshProblem.value=''}
     const recordedParameters=computed(()=>historical.value?run.value?.parameters:paper.value?.parameters)
     const money=value=>value==null?'—':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(value)
     const when=value=>value?new Date(value*1000).toISOString().replace('T',' ').slice(0,19)+' UTC':'—'
@@ -47,7 +58,7 @@ export default {
     })
     const refresh=async()=>{
       const current=++revision
-      problem.value='';message.value='';run.value=null;paper.value=null;dataset.value=null;datasetId.value='';datasets.value=[];runs.value=[]
+      problem.value='';message.value='';run.value=null;paper.value=null;lastRefresh.value=null;refreshProblem.value='';dataset.value=null;datasetId.value='';datasets.value=[];runs.value=[]
       try {
         if(historical.value) {
           const [saved,sessions]=await Promise.all([api('/datasets?symbol='+props.symbol),api('/backtests?symbol='+props.symbol)])
@@ -59,7 +70,7 @@ export default {
           }
         } else if(props.mode==='live') {
           const value=await api('/paper?symbol='+props.symbol)
-          if(current===revision) {paper.value=value.paper; if(value.paper?.active) {for(const [key,target] of [['short',short],['long',long],['initial_cash',initial],['fee',fee],['slippage_bps',slippage]]) target.value=value.paper.parameters[key];emit('settings',{short:short.value,long:long.value})}}
+          if(current===revision) {applyPaper(value.paper); if(value.paper?.active) {for(const [key,target] of [['short',short],['long',long],['initial_cash',initial],['fee',fee],['slippage_bps',slippage]]) target.value=value.paper.parameters[key];emit('settings',{short:short.value,long:long.value})}}
         }
       } catch(error) {if(current===revision)problem.value=error.message}
     }
@@ -86,11 +97,11 @@ export default {
     })
     const startPaper=()=>task(async current=>{
       const value=await api('/paper',{symbol:props.symbol,...parameters()})
-      if(current===revision) {paper.value=value;message.value='Forward paper account started. Historical candles warm up the SMAs without historical trades.'}
+      if(current===revision) {applyPaper(value);message.value='Forward paper account started. Historical candles warm up the SMAs without historical trades.'}
     })
     const stopPaper=()=>task(async current=>{
       const value=await api('/paper/'+paper.value.id+'/stop',{})
-      if(current===revision)paper.value=value
+      if(current===revision)applyPaper(value)
     })
     watch(()=>[props.symbol,props.mode],refresh)
     onMounted(()=>{
@@ -100,11 +111,12 @@ export default {
       poller=setInterval(async()=>{
         if(props.mode!=='live'||busy.value) return
         const current=revision
-        try { const value=await api('/paper?symbol='+props.symbol);if(current===revision)paper.value=value.paper } catch { /* Live feed/offline status is shown in the main dashboard. */ }
+        try { const value=await api('/paper?symbol='+props.symbol);if(current===revision)applyPaper(value.paper) }
+        catch {if(current===revision)refreshProblem.value='Account refresh unavailable. Values may be stale.'}
       },3000)
     })
     onBeforeUnmount(()=>{revision++;clearInterval(poller);chart?.remove()})
-    return {short,long,initial,fee,slippage,historical,datasets,datasetId,dataset,runs,run,paper,busy,problem,message,result,account,recordedParameters,equityEl,money,when,settings,loadDataset,history,execute,openRun,startPaper,stopPaper}
+    return {short,long,initial,fee,slippage,historical,datasets,datasetId,dataset,runs,run,paper,busy,problem,message,result,account,paperState,lastRefresh,refreshProblem,recordedParameters,equityEl,money,when,settings,loadDataset,history,execute,openRun,startPaper,stopPaper}
   },
   template:`<section class="strategy-panel records" aria-label="Simulated strategy">
     <div class="panel-heading"><div><div class="eyebrow">SMA CROSSOVER · SIMULATION ONLY</div><h2>{{historical?'Historical backtesting':'Forward paper account'}}</h2></div><span class="bar-state">{{historical?'RECORDED HISTORY':mode==='replay'?'REPLAY · NO TRADING':paper?.active?'PAPER STRATEGY ACTIVE':'PAPER STRATEGY STOPPED'}}</span></div>
@@ -116,6 +128,9 @@ export default {
       <div v-if="historical && datasets.length" class="dataset-choices"><label>Saved dataset<select aria-label="Saved dataset" v-model="datasetId" @change="loadDataset" :disabled="busy"><option v-for="value in datasets" :value="value.id">{{when(value.fetched_at)}} · {{value.bars_count}} hourly bars · {{value.id.slice(0,8)}}</option></select></label><label v-if="runs.length">Saved run<select aria-label="Saved run" @change="openRun" :disabled="busy"><option value="">Open a saved run…</option><option v-for="value in runs" :value="value.id">{{when(value.created_at)}} · {{value.id.slice(0,8)}}</option></select></label></div>
       <p v-if="dataset && historical" class="dataset-note" data-testid="dataset-provenance">{{dataset.source}} · {{dataset.bars.length}} hourly bars · fetched {{when(dataset.fetched_at)}} · snapshot {{dataset.id.slice(0,12)}}. Unadjusted; no dividends or splits credited.</p>
       <p v-if="problem" role="alert" class="notice">{{problem}}</p><p v-if="message" role="status" class="strategy-message">{{message}}</p>
+      <p v-if="mode==='live' && paper" role="status" class="strategy-message" data-testid="paper-state">{{paperState}}</p>
+      <p v-if="mode==='live' && paper && lastRefresh" class="dataset-note" data-testid="paper-refresh">Account refreshed {{when(lastRefresh)}} · Mark price {{money(paper.progress?.mark_price)}} · Refreshes every 3 seconds. Cash-only accounts have no unrealized P/L; realized P/L changes after an exit fill.</p>
+      <p v-if="refreshProblem" role="alert" class="notice">{{refreshProblem}}</p>
       <div v-if="account" class="account-grid" data-testid="account-summary"><div><span>ACCOUNT EQUITY</span><strong>{{money(account.equity)}}</strong></div><div><span>CASH</span><strong>{{money(account.cash)}}</strong></div><div><span>POSITION · {{symbol}}</span><strong>{{account.quantity.toFixed(6)}}</strong></div><div><span>REALIZED P/L</span><strong :class="account.realized_pnl>=0?'positive':'negative'">{{money(account.realized_pnl)}}</strong></div><div><span>UNREALIZED P/L</span><strong :class="account.unrealized_pnl>=0?'positive':'negative'">{{money(account.unrealized_pnl)}}</strong></div><div><span>RETURN / MAX DRAWDOWN</span><strong>{{account.return_pct.toFixed(2)}}% / {{result.max_drawdown_pct.toFixed(2)}}%</strong></div></div>
       <div class="equity-heading"><span>SIMULATED EQUITY · USD</span><span v-if="account">{{result.fills.length}} fills · {{result.closed_trades}} closed trades · {{money(account.fees_paid)}} fees</span></div><div ref="equityEl" class="equity-chart" role="img" aria-label="Simulated account equity over completed bars; summary and fill values are also shown as text."></div>
       <p v-if="account" class="dataset-note">{{historical?'Run '+run.id.slice(0,12):'Paper account '+paper.id.slice(0,12)}} · {{money(recordedParameters?.initial_cash)}} initial · {{money(recordedParameters?.fee)}} per fill · {{recordedParameters?.slippage_bps}} bps slippage · long only · fractional units to 6 decimals · no leverage · fees included in entry cost · open positions marked to last processed price; no forced final sale.</p>

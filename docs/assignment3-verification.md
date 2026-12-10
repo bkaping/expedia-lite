@@ -68,3 +68,5 @@ December9,2026: Part4.3 extends only the separate market entry with AI/chat/visi
 December10 market-only fixes added ANT, selected-account voice grounding, complete audio responses and stale-response guards. Stillpoint implementation remains unchanged. Full backend regression and the shared Vue production build passed.
 
 Vision transport follow-up:67 backend tests and the shared production build passed; changes stay within the market UI/provider.
+
+Final paper display/vision-window regression:69 backend tests and shared frontend build passed; Stillpoint remains unchanged.

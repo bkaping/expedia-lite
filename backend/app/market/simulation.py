@@ -146,7 +146,12 @@ class SimulationStore:
         sim=Simulation.restore(json.loads(row['state']))
         parameters={'short':sim.indicator.short,'long':sim.indicator.long,'initial_cash':float(sim.ledger.initial_cash),
                     'fee':float(sim.ledger.fee),'slippage_bps':float(sim.ledger.slippage*10000)}
-        return {k:row[k] for k in ('id','symbol','created_at','active','cursor')} | {'result':sim.result(),'parameters':parameters,'short':sim.indicator.short,'long':sim.indicator.long}
+        return {k:row[k] for k in ('id','symbol','created_at','active','cursor')} | {
+            'result':sim.result(),'parameters':parameters,'short':sim.indicator.short,'long':sim.indicator.long,
+            'progress':{'closed_bars':len(sim.indicator.values),'required_bars':sim.indicator.long,
+                        'pending_side':sim.pending['side'] if sim.pending else None,
+                        'mark_price':sim.last_mark if sim.last_mark>0 else None,
+                        'last_closed_time':sim.last_closed if sim.last_closed>=0 else None}}
 
     def latest_paper(self,symbol):
         with self.market.connect() as db:

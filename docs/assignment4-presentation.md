@@ -47,7 +47,7 @@ SAY: “This separate SMA-only baseline tests all161 recorded hourly bars. It fi
 
 DO: Point to the blocked HOLD and mention the report/verification document.
 
-SAY: “The main design decision is that AI proposes and code controls execution. A malformed response becomes HOLD. There are67 backend tests and eleven frontend tests, and the GitHub build and browser checks passed. Tests cover invalid responses, unavailable services, accounting, causal fills and audio cleanup. SMA calculations also agree with pandas. Failure tests use explicit mocked providers. The recorded prices are genuine Yahoo history; the saved successful AI and speech calls used real providers. No new live-market AI fill is claimed. Free services can be unavailable, explanations can be wrong, and historical results omit realistic liquidity and other market effects.”
+SAY: “The main design decision is that AI proposes and code controls execution. A malformed response becomes HOLD. There are69 backend tests and eleven frontend tests, and the GitHub build and browser checks passed. Tests cover invalid responses, unavailable services, accounting, causal fills and audio cleanup. SMA calculations also agree with pandas. Failure tests use explicit mocked providers. The recorded prices are genuine Yahoo history; the saved successful AI and speech calls used real providers. No new live-market AI fill is claimed. Free services can be unavailable, explanations can be wrong, and historical results omit realistic liquidity and other market effects.”
 
 Leave about10seconds for transition/questions. If a call is slow, explain its context and move on; do not repeatedly restart the bot or voice session.
 
@@ -69,3 +69,5 @@ Leave about10seconds for transition/questions. If a call is slow, explain its co
 - Recording: https://raw.githubusercontent.com/bkaping/expedia-lite/a817832ffd0889b833e2bb8348fef73dbbf884b1/docs/assignment4-part3-evidence/part4-3-demo.mp4
 
 December10 recheck: keep the known AAPL example for the numerical script. ANT (Anthropic) is now an additional supported instrument with verified actual Yahoo history/streaming. Voice follows the selected AI bot account. Real two-way speech rerun returned complete sentences; server UTC labels help avoid model date conversions, but generated explanations can still be wrong. Physical microphone/speakers need an on-laptop check.
+
+Forward paper talking points: cash-only zero P/L is correct until a buy fills. Pending orders wait for an eligible later quote. Held positions revalue unrealized P/L and return; realized P/L changes after a sale. Optional2/3 windows speed indicator response for the demo without guaranteeing a crossover. The AI bot remains a separate5/20 account.
