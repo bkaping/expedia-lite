@@ -30,7 +30,7 @@ def wait(action,seconds=30):
             if value: return value
         except (urllib.error.URLError,KeyError,AssertionError): pass
         time.sleep(.25)
-    raise AssertionError('Browser condition timed out')
+    raise AssertionError(f'Browser condition timed out at browser_smoke.py:{action.__code__.co_firstlineno}')
 
 
 wait(lambda:request('GET','/status'))
@@ -81,7 +81,7 @@ try:
     wait(lambda:text('[data-testid="paper-refresh"]')!=refreshed)
     click('[data-testid="stop-paper"]')
     wait(lambda:'PAPER STRATEGY STOPPED' in text('.strategy-panel .bar-state'))
-    assert 'frozen' in text('[data-testid="paper-state"]')
+    wait(lambda:'frozen' in text('[data-testid="paper-state"]'))
     assert 'Anthropic' in text('#symbol')
     click('#symbol option[value="ANT"]')
     wait(lambda:'ANT' in text('.chart-panel h2'))
@@ -121,5 +121,13 @@ try:
     png=request('GET',base+'/screenshot')
     Path('/tmp/strategy-browser.png').write_bytes(base64.b64decode(png))
     print('Browser PASS: real recorded dataset, SMA overlays/readout, backtest/account/fills, invalid windows, paper start/stop, Anthropic selection, AI HOLD, unavailable chat and audio failure.')
+except Exception as error:
+    import traceback
+    detail=traceback.format_exc().replace('\n','%0A')[-6000:]
+    print('::error title=Browser regression::'+detail)
+    try:
+        Path('/tmp/strategy-browser.png').write_bytes(base64.b64decode(request('GET',base+'/screenshot')))
+    except Exception:pass
+    raise
 finally:
     request('DELETE',base)
