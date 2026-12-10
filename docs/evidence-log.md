@@ -66,3 +66,5 @@ Final checks also exposed SQLite handles that the Python connection transaction 
 | Browser/recording/CI | Actual browser controls and saved evidence; combined captioned demo/process recording linked from root report. CI uses recorded market data and no provider credentials. |
 
 Detailed process, limitations and reproducible commands: [Part4.3 verification](assignment4-part3-verification.md). No credentials or personal recordings are included.
+
+Final publication: implementation `a817832ffd0889b833e2bb8348fef73dbbf884b1`; [CI run48475695867](https://github.com/bkaping/expedia-lite/actions/runs/48475695867) passed, including Chrome. Clean Git archive passed62 backend/four frontend tests and fresh locked frontend build. Video48.0s/one audio track, extracted frames verified; public pinned video/README/audio JSON returned HTTP200.
