@@ -53,6 +53,15 @@ def text(selector):
     return request('GET',base+'/element/'+find(selector)+'/text')
 
 
+def type_number(selector,value):
+    element=find(selector)
+    # ChromeDriver clear() can fire change before Vue receives an input event,
+    # restoring the old controlled value (5 + 2 became 52). Linux Ctrl+A types
+    # a real replacement, with input before the final Tab/change event.
+    request('POST',base+'/element/'+element+'/value',{'text':'\ue009a\ue000'+value+'\ue004'})
+    assert request('GET',base+'/element/'+element+'/property/value')==value
+
+
 try:
     request('POST',base+'/url',{'url':'http://127.0.0.1:5173/'})
     wait(lambda:'Market overview' in text('h1'))
@@ -67,9 +76,7 @@ try:
     assert 'SMA 5' in text('[data-testid="indicator-summary"]')
     assert 'SMA 20' in text('[data-testid="indicator-summary"]')
     for selector,value in (('[data-testid="short-window"]','20'),('[data-testid="long-window"]','5')):
-        element=find(selector)
-        request('POST',base+'/element/'+element+'/clear',{})
-        request('POST',base+'/element/'+element+'/value',{'text':value+'\ue004'})
+        type_number(selector,value)
     click('[data-testid="run-backtest"]')
     wait(lambda:'Check strategy settings' in text('[role="alert"]'))
     request('POST',base+'/refresh',{})
@@ -92,9 +99,7 @@ try:
     wait(lambda:'HOLD' in text('.ai-panel .ai-reply'))
     # Vision must receive the windows actually displayed after the paper demo changes them.
     for selector,value in (('[data-testid="short-window"]','2'),('[data-testid="long-window"]','3')):
-        element=find(selector)
-        request('POST',base+'/element/'+element+'/clear',{})
-        request('POST',base+'/element/'+element+'/value',{'text':value+'\ue004'})
+        type_number(selector,value)
     # Explicit empty-proxy fixture reproduces the student's vision JSON error.
     request('POST',base+'/execute/sync',{'script':"window.visionOriginalFetch=window.fetch;window.fetch=(url,options)=>String(url).endsWith('/api/ai/vision')?(window.visionRequestBody=JSON.parse(options.body),Promise.resolve(new Response('',{status:502}))):window.visionOriginalFetch(url,options);",'args':[]})
     click('[data-testid="ai-vision"]')
